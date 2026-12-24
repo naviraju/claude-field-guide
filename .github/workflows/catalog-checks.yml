@@ -23,8 +23,9 @@ jobs:
       - name: Check generated catalog views
         run: python3 scripts/build_catalog.py
       - name: Test explorer logic
-        run: node --test web/catalog.test.mjs
+        run: node --test web/*.test.mjs
       - name: Check explorer syntax
         run: |
           node --check web/app.mjs
           node --check web/toolkits.mjs
+          node --check web/workbench.mjs

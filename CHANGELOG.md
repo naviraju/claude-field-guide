@@ -1,5 +1,11 @@
 # Changelog
 
+## Custom skill workbench — December 2026
+
+- Added a searchable cross-publisher stack builder with ordered skill selection, saved-list import, portable JSON manifests and exact share links.
+- Added candidate destination, branch and review-checkout conflict checks; only eligible checked-header entries receive generated review/copy examples.
+- Added platform-specific Markdown plans and tests for manifest round-trips, selection limits and conflicting paths.
+
 ## Guided toolkits update — December 2026
 
 - Added 15 task-oriented workflows backed by 45 distinct checked-header skills.

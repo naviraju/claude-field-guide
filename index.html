@@ -6,7 +6,7 @@
   <meta name="description" content="Search Claude skills and public ecosystem repositories by purpose, source and evidence level.">
   <meta name="theme-color" content="#171b18">
   <title>Claude Field Guide — Skill Explorer</title>
-  <link rel="stylesheet" href="web/styles.css?v=20261224-4">
+  <link rel="stylesheet" href="web/styles.css?v=20261224-5">
 </head>
 <body>
   <a class="skip" href="#search">Skip to search</a>
@@ -14,7 +14,7 @@
     <div class="wrap nav">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
       <nav aria-label="Main navigation">
-        <a href="toolkits.html">Toolkit builder</a><a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">How to install</a>
+        <a href="toolkits.html">Toolkit builder</a><a href="workbench.html">Workbench</a><a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">How to install</a>
         <a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology</a>
         <a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a>
       </nav>
@@ -26,7 +26,7 @@
         <p class="eyebrow"><span class="dot"></span> Open-source discovery catalog</p>
         <h1>Find your next<br>Claude skill.</h1>
         <p class="intro-copy">Search by task, filter by publisher, and save a focused toolkit. Each skill has source links and practical installation guidance. Inspect the original files before using them.</p>
-        <div class="hero-actions"><a class="toolkit-cta" href="toolkits.html">Build a toolkit ↗</a><span class="hero-hint">15 ready-to-adapt workflows</span></div>
+        <div class="hero-actions"><a class="toolkit-cta" href="toolkits.html">Build a toolkit ↗</a><a class="hero-hint" href="workbench.html">Build a custom stack ↗</a></div>
       </div>
       <div class="stat-grid" aria-label="Catalog statistics">
         <div><strong id="skill-count">3,860</strong><span>Skill paths</span></div>
@@ -50,7 +50,7 @@
           <div id="categories" class="categories"><p>Loading categories…</p></div>
         </fieldset>
         <fieldset id="publisher-field"><legend>Publisher</legend><select id="publisher" aria-label="Filter by publisher"><option value="">All publishers</option></select></fieldset>
-        <div class="saved-box"><button id="saved-toggle" type="button" aria-pressed="false">☆ My saved items <span id="saved-count">0</span></button><button id="export-saved" type="button" disabled>Export saved list</button><p>Saved on this device only.</p></div>
+        <div class="saved-box"><button id="saved-toggle" type="button" aria-pressed="false">☆ My saved items <span id="saved-count">0</span></button><button id="export-saved" type="button" disabled>Export saved list</button><p>Saved on this device only.</p><a class="saved-workbench" href="workbench.html">Open skill workbench ↗</a></div>
       </aside>
       <div class="workspace">
         <div class="search-panel">

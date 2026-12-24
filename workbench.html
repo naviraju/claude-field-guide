@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b18">
+<meta name="description" content="Compare Claude skills from the catalog, build a custom stack and export a review-first setup plan.">
+<title>Claude Field Guide — Skill Workbench</title>
+<link rel="stylesheet" href="web/styles.css?v=20261224-5">
+<link rel="stylesheet" href="web/workbench.css?v=1">
+</head>
+<body>
+<a class="skip" href="#skill-search">Skip to search</a>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
+<nav aria-label="Main navigation"><a href="./">Skill explorer</a><a href="toolkits.html">Toolkit builder</a><a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<section class="bench-hero">
+<div><p class="eyebrow"><span class="dot"></span> Custom skill stacks</p><h1>Your skills.<br>Your workflow.</h1><p class="intro-copy">Combine skills from the full catalog, spot conflicting folders, and build a portable setup plan for your project.</p></div>
+<div class="bench-stat"><strong id="total-skills">3,860</strong><span>Catalog skill paths</span><p>Pick up to 12 at a time. Start small, review each source, and add only what helps.</p></div>
+</section>
+<p id="load-state" role="status" class="bench-status">Loading catalog…</p>
+<div class="bench-grid">
+<section class="bench-panel finder" aria-labelledby="finder-title">
+<div class="bench-heading"><h2 id="finder-title">Find skills</h2><a href="./">Full explorer ↗</a></div>
+<label for="skill-search">Search by task, skill or publisher</label>
+<input id="skill-search" type="search" placeholder="Try testing, frontend, presentation…" autocomplete="off" disabled>
+<div class="bench-filters"><label for="category">Category<select id="category" disabled><option value="">All purposes</option></select></label><label class="check-label"><input type="checkbox" id="checked-only" checked disabled> Checked headers only</label></div>
+<p id="matches" class="muted" role="status"></p>
+<div id="candidates" class="candidates"></div>
+<button id="more" class="secondary" hidden>Show more results</button>
+</section>
+<section class="bench-panel stack" aria-labelledby="stack-title">
+<div class="bench-heading"><h2 id="stack-title">Your stack <span id="selected-count">0 / 12</span></h2><button id="clear" type="button" class="text-btn" disabled>Clear stack</button></div>
+<div class="bench-actions"><button id="import-saved" class="secondary" disabled>Import saved skills</button><button id="import-json" class="secondary" disabled>Open manifest</button><input id="file-input" type="file" accept=".json,application/json" hidden></div>
+<p class="muted">Arrange skills in the order you want to try them. The list stays in this browser.</p>
+<div id="health" class="health" aria-live="polite"></div>
+<div id="selected" class="selected"></div>
+<div class="plan-box">
+<h3>Setup plan</h3>
+<label for="project-brief">Project goal (optional; not included in shared link or manifest)</label>
+<textarea id="project-brief" rows="2" maxlength="500" placeholder="What are you building?"></textarea>
+<label for="shell">Platform</label><select id="shell"><option value="powershell">Windows PowerShell</option><option value="bash">macOS / Linux</option></select>
+<div class="bench-actions"><button id="download-plan" class="primary-btn" disabled>Download plan</button><button id="copy-plan" class="secondary" disabled>Copy plan</button></div>
+<div class="bench-actions"><button id="download-json" class="secondary" disabled>Export manifest</button><button id="share" class="secondary" disabled>Copy share link</button></div>
+<p id="action-status" role="status" class="muted"></p>
+<details id="plan-details"><summary>Preview Markdown plan</summary><pre id="preview"></pre></details>
+</div>
+</section>
+</div>
+<section class="footnote"><div><h2>Evidence, not a safety rating</h2><p>Checked header means the skill introduction was inspected; path-only means its source location was found. Neither is a full audit. The workbench never installs or executes a skill. Branch references can change; inspect and pin the actual reviewed version yourself.</p></div><a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/evaluate-skills.md">Review checklist ↗</a></section>
+<noscript><p class="notice">JavaScript is required. Browse the <a href="https://github.com/naviraju/claude-field-guide/tree/main/catalog">catalog on GitHub</a> instead.</p></noscript>
+</main>
+<footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
+<script type="module" src="web/workbench.mjs?v=1"></script>
+</body>
+</html>

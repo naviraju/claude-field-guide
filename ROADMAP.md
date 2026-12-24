@@ -8,6 +8,7 @@ A practical backlog, not a promise of future dates.
 - Evidence-labeled shortlist
 - Public searchable explorer with source filters, saved lists and install guidance
 - Fifteen interactive workflow toolkits with optional steps, copyable task prompts and tailored setup plans
+- Custom workbench with cross-publisher stacking, ordered portable manifests, share links, and candidate folder conflict detection
 - Local Python CLI search and generated source index
 - Structured contribution forms, tests and source-review instructions
 

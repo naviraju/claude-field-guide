@@ -18,6 +18,10 @@ The explorer is built with standard HTML, CSS and JavaScript modules. It loads t
 
 [Choose a task](https://naviraju.github.io/claude-field-guide/toolkits.html) to assemble a focused workflow from checked source references. The default selection excludes optional framework or format-specific skills. Customize your choices, open exact installation guidance, and save or download a review-first Markdown plan with a task prompt. Saved selections remain in this browser; the plan does not execute commands.
 
+## Custom workbench
+
+[Open the workbench](https://naviraju.github.io/claude-field-guide/workbench.html) to select up to 12 exact skill references from the existing catalog. Import your saved skills from the explorer, reorder the stack, check candidate project-folder conflicts, and generate review-first examples for eligible header-checked sources. Path-only, nonstandard and conflicting records retain source guidance but do not receive generated copy commands. Export a JSON manifest to reopen or merge a selection later, or copy a share link. Manifests contain only catalog IDs, not arbitrary commands or project notes; missing references are skipped and reported. The project goal is included only in the Markdown plan, not the shared selection.
+
 ## Search
 
 - Choose **Skills** or **Repositories**.
@@ -34,6 +38,6 @@ Evidence labels mean exactly what is described in the [methodology](../METHODOLO
 
 ## Maintenance and tests
 
-Run `python scripts/check_catalog.py` and `node --test web/catalog.test.mjs`. The Node tests use the built-in test runner, with no npm installation. Toolkits are defined in `catalog/toolkits.json` using source repository and file path references. Tests resolve every reference against the canonical CSV and verify that it has the checked-header evidence label. After editing CSV data, run `python scripts/build_catalog.py --write` to regenerate the manifest and source directory. The explorer reads the shard list from the manifest. The browser view computes its counts from the data after loading.
+Run `python scripts/check_catalog.py` and `node --test web/*.test.mjs`. The Node tests use the built-in test runner, with no npm installation. Toolkits are defined in `catalog/toolkits.json` using source repository and file path references. Tests resolve every reference against the canonical CSV and verify that it has the checked-header evidence label. After editing CSV data, run `python scripts/build_catalog.py --write` to regenerate the manifest and source directory. The explorer reads the shard list from the manifest. The browser view computes its counts from the data after loading.
 
 The static page can also be served by GitHub Pages from the root of the default branch.
