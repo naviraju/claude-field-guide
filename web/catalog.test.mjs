@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseCsv, filterRecords, categoryCounts, safeSourceUrl, isReviewed, installationPlan, recordId, exportSavedCsv, publisherCounts } from "./catalog.mjs";
 import { readFileSync } from "node:fs";
+import { resolveToolkits, defaultSelection, guideUrl, buildPrompt, buildToolkitPlan } from "./toolkit-core.mjs";
 
 test("CSV parser keeps commas, quotes, CRLF and multiline values", () => {
   assert.deepEqual(parseCsv('\uFEFFname,note\r\n"a","hello, ""world""\nagain"\r\n'), [{name:"a",note:'hello, "world"\nagain'}]);
@@ -75,4 +76,56 @@ test("publisher and local saved filters cooperate", ()=>{
   const exported=parseCsv(exportSavedCsv(skills,[],ids));
   assert.equal(exported.length,1);
   assert.equal(exported[0].name,skills[1].name);
+});
+
+test("guided toolkits resolve all source references against checked canonical records",()=>{
+  const manifest=JSON.parse(readFileSync(new URL("../catalog/manifest.json",import.meta.url),"utf8"));
+  const records=manifest.skill_files.flatMap(path=>parseCsv(readFileSync(new URL("../"+path,import.meta.url),"utf8")));
+  const data=JSON.parse(readFileSync(new URL("../catalog/toolkits.json",import.meta.url),"utf8"));
+  const kits=resolveToolkits(data,records);
+  assert.equal(kits.length,data.toolkits.length);
+  assert.ok(kits.length>0);
+  const distinct=new Set(kits.flatMap(kit=>kit.steps.map(step=>step.id)));
+  assert.ok(distinct.size>0);
+  for(const kit of kits){
+    const defaults=defaultSelection(kit);
+    assert.ok(defaults.size>0);
+    assert.equal(defaults.size,kit.steps.filter(step=>!step.optional).length);
+    for(const step of kit.steps){
+      assert.equal(step.record.evidence,"skill-intro-confirmed");
+      const url=new URL(guideUrl(step),"https://example.com/");
+      assert.equal(url.searchParams.get("guide"),step.id);
+      assert.equal(url.searchParams.get("publisher"),step.repository);
+    }
+    for(const platform of ["powershell","bash"]){
+      const plan=buildToolkitPlan(kit,defaults,platform);
+      assert.ok(plan.includes("review-first setup plan"));
+      assert.ok(plan.includes("Inspect sources before copying"));
+      assert.ok(plan.includes("Do not run unreviewed installers"));
+    }
+  }
+});
+test("workflow validation rejects unreviewed, missing and duplicate source references",()=>{
+  const record={...skills[0],branch:"main"};
+  const standard={schema_version:1,toolkits:[{id:"test",title:"Test",category:"Testing",description:"Example",prompt:"Verify a task.",steps:[{repository:record.repository,path:record.path,stage:"Review",why:"Check diff"}]}]};
+  assert.throws(()=>resolveToolkits(standard,[]),/Invalid toolkit source/);
+  assert.throws(()=>resolveToolkits(standard,[{...record,evidence:"path-confirmed"}]),/Invalid toolkit source/);
+  const duplicate={...standard,toolkits:[{...standard.toolkits[0],steps:[...standard.toolkits[0].steps,...standard.toolkits[0].steps]}]};
+  assert.throws(()=>resolveToolkits(duplicate,[record]),/Invalid toolkit source/);
+});
+test("toolkit plans deduplicate repository clones, avoid target collisions, and respect optional steps",()=>{
+  const one={...skills[0],branch:"main"};
+  const two={...one,name:"another",path:"skills/another/SKILL.md",url:"https://github.com/owner/one/blob/main/skills/another/SKILL.md"};
+  const three={...one,repository:"owner/other",url:"https://github.com/owner/other/blob/main/skills/review-diff/SKILL.md"};
+  const data={schema_version:1,toolkits:[{id:"sample",title:"Sample",category:"Testing",description:"Example",prompt:"Work in a test project.",steps:[{repository:one.repository,path:one.path,stage:"First",why:"Check a change"},{repository:two.repository,path:two.path,stage:"Second",why:"Follow up"},{repository:three.repository,path:three.path,stage:"Optional",why:"Alternate",optional:true}]}]};
+  const [kit]=resolveToolkits(data,[one,two,three]);
+  const defaults=defaultSelection(kit);
+  assert.equal(defaults.size,2);
+  const plan=buildToolkitPlan(kit,defaults,"bash");
+  assert.equal((plan.match(/git clone --depth 1/g)||[]).length,1);
+  assert.ok(!buildPrompt(kit,defaults).includes("Alternate"));
+  const all=new Set(kit.steps.map(step=>step.id));
+  const conflicting=buildToolkitPlan(kit,all,"bash");
+  assert.equal((conflicting.match(/Choose one compatible version before copying/g)||[]).length,2);
+  assert.equal((conflicting.match(/cp -R/g)||[]).length,1);
 });

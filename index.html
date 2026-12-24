@@ -6,7 +6,7 @@
   <meta name="description" content="Search Claude skills and public ecosystem repositories by purpose, source and evidence level.">
   <meta name="theme-color" content="#171b18">
   <title>Claude Field Guide — Skill Explorer</title>
-  <link rel="stylesheet" href="web/styles.css?v=20261224-3">
+  <link rel="stylesheet" href="web/styles.css?v=20261224-4">
 </head>
 <body>
   <a class="skip" href="#search">Skip to search</a>
@@ -14,7 +14,7 @@
     <div class="wrap nav">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
       <nav aria-label="Main navigation">
-        <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">How to install</a>
+        <a href="toolkits.html">Toolkit builder</a><a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">How to install</a>
         <a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology</a>
         <a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a>
       </nav>
@@ -26,6 +26,7 @@
         <p class="eyebrow"><span class="dot"></span> Open-source discovery catalog</p>
         <h1>Find your next<br>Claude skill.</h1>
         <p class="intro-copy">Search by task, filter by publisher, and save a focused toolkit. Each skill has source links and practical installation guidance. Inspect the original files before using them.</p>
+        <div class="hero-actions"><a class="toolkit-cta" href="toolkits.html">Build a toolkit ↗</a><span class="hero-hint">15 ready-to-adapt workflows</span></div>
       </div>
       <div class="stat-grid" aria-label="Catalog statistics">
         <div><strong id="skill-count">3,860</strong><span>Skill paths</span></div>
@@ -60,6 +61,7 @@
             <label class="sort">Sort <select id="sort"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="repo">Repository A–Z</option></select></label>
           </div>
         </div>
+        <p id="task-suggestion" class="task-suggestion" hidden></p>
         <div class="results-head" role="status" aria-live="polite"><strong id="result-count">Loading catalog…</strong><span id="filter-label"></span></div>
         <div id="load-error" class="notice" hidden></div>
         <div id="results" class="results" aria-label="Search results"></div>
@@ -75,6 +77,6 @@
     </section>
   </main>
   <footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
-  <script type="module" src="web/app.mjs"></script>
+  <script type="module" src="web/app.mjs?v=20261224-4"></script>
 </body>
 </html>

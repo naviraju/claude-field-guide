@@ -1,6 +1,6 @@
 # Installation playbook
 
-[Find a skill in the explorer](https://naviraju.github.io/claude-field-guide/) and select **Install guide**. You can see the observed source path, a direct upstream link, and the intended project destination. Do not install everything in a collection.
+[Choose a workflow in the toolkit builder](https://naviraju.github.io/claude-field-guide/toolkits.html) for a tailored plan, or [find a skill in the explorer](https://naviraju.github.io/claude-field-guide/) and select **Install guide**. You can see the observed source path, a direct upstream link, and the intended project destination. Do not install everything in a collection.
 
 ## First, choose the right route
 

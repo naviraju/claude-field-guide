@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b18">
+<meta name="description" content="Build a focused Claude Code skill toolkit for your project, with reviewed source references and a safe setup plan.">
+<title>Claude Field Guide — Toolkit Builder</title>
+<link rel="stylesheet" href="web/styles.css?v=20261224-3">
+<link rel="stylesheet" href="web/toolkits.css?v=1">
+</head>
+<body>
+<a class="skip" href="#goal-picker">Skip to toolkit selection</a>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
+    <nav class="toolkit-nav" aria-label="Main navigation">
+      <a href="./">Skill explorer</a>
+      <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">Installation guide</a>
+      <a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="builder-intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Guided skill discovery</p>
+      <h1>Build your Claude toolkit.</h1>
+      <p class="intro-copy">Choose a real task, select the skills that fit your project, and generate a review-first setup plan. No bulk installers or automatic execution.</p>
+    </div>
+    <div class="builder-stat"><strong id="workflow-count">15</strong><span>Practical workflows</span><strong id="checked-count">45</strong><span>Distinct header-checked skills</span></div>
+  </section>
+  <div class="builder" id="builder">
+    <aside class="builder-sidebar" aria-label="Workflow selection">
+      <label for="goal-picker">What are you working on?</label>
+      <select id="goal-picker" disabled><option>Loading workflows…</option></select>
+      <div id="goal-list" class="goal-list"></div>
+      <p class="sidebar-help">Skills are starting points. Match the source to your tool and environment before copying it.</p>
+    </aside>
+    <section class="builder-main" id="builder-main" aria-live="polite">
+      <p class="notice" id="builder-loading">Loading toolkit choices…</p>
+      <noscript><p class="notice">Enable JavaScript to use the toolkit builder, or <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/starter-bundles.md">read the workflow guide</a>.</p></noscript>
+    </section>
+  </div>
+  <section class="footnote">
+    <div><h2>Review before you install</h2><p>These curated workflows use skill-file introductions that were checked during catalog research. A checked header is not a security audit, full code review, or guarantee of runtime compatibility. Inspect the source and its license before using it.</p></div>
+    <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/evaluate-skills.md">Review checklist ↗</a>
+  </section>
+</main>
+<footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
+<script type="module" src="web/toolkits.mjs?v=1"></script>
+</body>
+</html>

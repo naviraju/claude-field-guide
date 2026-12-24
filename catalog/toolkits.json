@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "toolkits": [
+    {
+      "id": "fix-bug",
+      "title": "Fix a bug",
+      "category": "Engineering",
+      "description": "Find the cause, define a regression test, and verify the fix; start here for a failing feature.",
+      "prompt": "Reproduce the failure in the existing project. Find the smallest cause, write or improve a regression check, and make a focused fix only after understanding the issue.",
+      "steps": [
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "stage": "Diagnose",
+          "why": "Create a clear reproduction and investigate the root cause."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/test-driven-development/SKILL.md",
+          "stage": "Protect",
+          "why": "Turn the reproduction into a regression check."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Run relevant checks and report actual results."
+        }
+      ]
+    },
+    {
+      "id": "build-website",
+      "title": "Build a website",
+      "category": "Design & frontend",
+      "description": "Go from a visual brief to an accessible, tested web interface.",
+      "prompt": "Build the requested interface from the project brief, use the existing framework, preserve accessibility and test key flows at narrow and wide viewport sizes.",
+      "steps": [
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/frontend-design/SKILL.md",
+          "stage": "Design",
+          "why": "Translate user needs into a concrete interface."
+        },
+        {
+          "repository": "vercel-labs/agent-skills",
+          "path": "skills/react-best-practices/SKILL.md",
+          "stage": "Implement",
+          "why": "Apply React guidance only if the project uses React.",
+          "optional": true
+        },
+        {
+          "repository": "addyosmani/agent-skills",
+          "path": "skills/accessibility-engineering/SKILL.md",
+          "stage": "Inspect",
+          "why": "Check labels, keyboard use, focus and contrast."
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/webapp-testing/SKILL.md",
+          "stage": "Test",
+          "why": "Exercise a representative user flow in a browser."
+        }
+      ]
+    },
+    {
+      "id": "game-feature",
+      "title": "Build a game feature",
+      "category": "Game development",
+      "description": "Plan a playable mechanic and a realistic test checklist; useful for engine-neutral or Roblox/Luau projects.",
+      "prompt": "Define a small playable mechanic, expected input and state transitions. Respect engine-specific conventions, multiplayer authority, and test behavior inside the actual engine. Do not assume Unreal or Roblox APIs without checking documentation.",
+      "steps": [
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/brainstorming/SKILL.md",
+          "stage": "Scope",
+          "why": "Agree on the player goal and constraints."
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/game-developer/SKILL.md",
+          "stage": "Implement",
+          "why": "Study general game architecture; adapt it to the actual engine."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "stage": "Debug",
+          "why": "Investigate a reproducible input, state or engine issue."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Record actual engine or playtest checks."
+        }
+      ]
+    },
+    {
+      "id": "api-service",
+      "title": "Build a backend API",
+      "category": "Engineering",
+      "description": "Design interfaces, use typed implementation where relevant, and check regressions.",
+      "prompt": "Plan the API contract, error cases, validation and authorization. Work within the project's actual language and framework. If it uses FastAPI, apply the FastAPI guidance.",
+      "steps": [
+        {
+          "repository": "addyosmani/agent-skills",
+          "path": "skills/api-and-interface-design/SKILL.md",
+          "stage": "Contract",
+          "why": "Specify the API's interfaces and error behavior."
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/fastapi-expert/SKILL.md",
+          "stage": "Implement",
+          "why": "Use this only for a Python/FastAPI project.",
+          "optional": true
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/security-reviewer/SKILL.md",
+          "stage": "Review",
+          "why": "Check authorization, input handling and data exposure."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Run appropriate endpoint tests and report real results."
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "title": "Review a code change",
+      "category": "Engineering",
+      "description": "Catch regressions, check security boundaries and review test evidence.",
+      "prompt": "Review the existing diff and identify correctness, regression and security issues with evidence. Report priority, location and uncertainty; do not change files without authorization.",
+      "steps": [
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/requesting-code-review/SKILL.md",
+          "stage": "Review",
+          "why": "Prepare a focused review against acceptance criteria."
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/security-reviewer/SKILL.md",
+          "stage": "Security",
+          "why": "Review permission boundaries and relevant defensive issues."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Evidence",
+          "why": "Check which tests have actually run."
+        }
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "title": "Analyze a dataset",
+      "category": "Data & documents",
+      "description": "Profile data, verify quality and communicate useful results.",
+      "prompt": "Use only authorized supplied data. Inspect definitions, missingness, duplicates and types before analysis. Create a clear summary and chart with units, limitations and verifiable calculations.",
+      "steps": [
+        {
+          "repository": "anthropics/knowledge-work-plugins",
+          "path": "data/skills/validate-data/SKILL.md",
+          "stage": "Validate",
+          "why": "Check data quality and consistency."
+        },
+        {
+          "repository": "K-Dense-AI/scientific-agent-skills",
+          "path": "skills/exploratory-data-analysis/SKILL.md",
+          "stage": "Explore",
+          "why": "Profile the dataset and choose meaningful questions."
+        },
+        {
+          "repository": "K-Dense-AI/scientific-agent-skills",
+          "path": "skills/matplotlib/SKILL.md",
+          "stage": "Visualize",
+          "why": "Design readable charts with explicit units and axes."
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/xlsx/SKILL.md",
+          "stage": "Deliver",
+          "why": "Use spreadsheet output if it fits the requested deliverable."
+        }
+      ]
+    },
+    {
+      "id": "research-review",
+      "title": "Conduct a literature review",
+      "category": "Research",
+      "description": "Plan search, organize sources and verify claims before writing.",
+      "prompt": "State the research question, inclusion criteria and search method. Use legitimate sources, preserve provenance, verify each citation and report gaps instead of inventing references.",
+      "steps": [
+        {
+          "repository": "Imbad0202/academic-research-skills",
+          "path": "deep-research/SKILL.md",
+          "stage": "Search",
+          "why": "Plan a search and record source evidence."
+        },
+        {
+          "repository": "K-Dense-AI/scientific-agent-skills",
+          "path": "skills/literature-review/SKILL.md",
+          "stage": "Organize",
+          "why": "Group eligible studies by the question they address."
+        },
+        {
+          "repository": "K-Dense-AI/scientific-agent-skills",
+          "path": "skills/citation-management/SKILL.md",
+          "stage": "Cite",
+          "why": "Keep source references accurate and traceable."
+        },
+        {
+          "repository": "Imbad0202/academic-research-skills",
+          "path": "academic-paper-reviewer/SKILL.md",
+          "stage": "Check",
+          "why": "Review the draft for weak evidence and unsupported conclusions."
+        }
+      ]
+    },
+    {
+      "id": "documents-slides",
+      "title": "Create documents or presentations",
+      "category": "Data & documents",
+      "description": "Draft, review and produce polished requested files.",
+      "prompt": "Outline the deliverable for its audience. Verify content and references, choose the requested file format, inspect final layout and make sure facts and values are preserved.",
+      "steps": [
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/doc-coauthoring/SKILL.md",
+          "stage": "Outline",
+          "why": "Agree on the document purpose and audience."
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/docx/SKILL.md",
+          "stage": "Document",
+          "why": "Use when delivering an editable Word document.",
+          "optional": true
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/pptx/SKILL.md",
+          "stage": "Presentation",
+          "why": "Use when delivering a slide deck; choose one format if only one is needed.",
+          "optional": true
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/pdf/SKILL.md",
+          "stage": "Review",
+          "why": "Inspect PDF source or export when appropriate.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "product-plan",
+      "title": "Plan a product",
+      "category": "Product & marketing",
+      "description": "Understand a customer need and turn it into scoped requirements.",
+      "prompt": "Identify the target user, problem, evidence, intended behavior, scope and success measure. Separate assumptions from facts and create a small testable next milestone.",
+      "steps": [
+        {
+          "repository": "deanpeters/Product-Manager-Skills",
+          "path": "skills/jobs-to-be-done/SKILL.md",
+          "stage": "Understand",
+          "why": "Clarify what people are trying to accomplish."
+        },
+        {
+          "repository": "deanpeters/Product-Manager-Skills",
+          "path": "skills/discovery-interview-prep/SKILL.md",
+          "stage": "Investigate",
+          "why": "Prepare focused questions to validate assumptions."
+        },
+        {
+          "repository": "deanpeters/Product-Manager-Skills",
+          "path": "skills/prd-development/SKILL.md",
+          "stage": "Specify",
+          "why": "Write a concise requirements document."
+        },
+        {
+          "repository": "deanpeters/Product-Manager-Skills",
+          "path": "skills/now-next-later-roadmap/SKILL.md",
+          "stage": "Prioritize",
+          "why": "Sequence the work without false date precision."
+        }
+      ]
+    },
+    {
+      "id": "marketing-launch",
+      "title": "Launch and market a product",
+      "category": "Product & marketing",
+      "description": "Build positioning and measured launch experiments.",
+      "prompt": "Use the supplied audience and product facts. Draft positioning, channel and content plan, define success metrics, and obtain approval before publishing claims or campaigns.",
+      "steps": [
+        {
+          "repository": "coreyhaines31/marketingskills",
+          "path": "skills/product-marketing/SKILL.md",
+          "stage": "Position",
+          "why": "Clarify value and audience fit."
+        },
+        {
+          "repository": "coreyhaines31/marketingskills",
+          "path": "skills/content-strategy/SKILL.md",
+          "stage": "Content",
+          "why": "Plan useful messaging for relevant channels."
+        },
+        {
+          "repository": "coreyhaines31/marketingskills",
+          "path": "skills/launch/SKILL.md",
+          "stage": "Launch",
+          "why": "Organize a realistic launch checklist."
+        },
+        {
+          "repository": "coreyhaines31/marketingskills",
+          "path": "skills/ab-testing/SKILL.md",
+          "stage": "Measure",
+          "why": "Define an experiment and its success measure."
+        }
+      ]
+    },
+    {
+      "id": "devops-release",
+      "title": "Ship software responsibly",
+      "category": "Infrastructure",
+      "description": "Plan a build pipeline, check deployment setup and verify readiness.",
+      "prompt": "Work with authorized infrastructure only. Identify the build, test and release process; inspect configuration; prepare a rollback and retain approval for deployments.",
+      "steps": [
+        {
+          "repository": "addyosmani/agent-skills",
+          "path": "skills/ci-cd-and-automation/SKILL.md",
+          "stage": "Plan",
+          "why": "Describe a repeatable build and delivery pipeline."
+        },
+        {
+          "repository": "akin-ozer/cc-devops-skills",
+          "path": "devops-skills-plugin/skills/github-actions-validator/SKILL.md",
+          "stage": "Check",
+          "why": "Review workflow configuration before enabling it."
+        },
+        {
+          "repository": "addyosmani/agent-skills",
+          "path": "skills/observability-and-instrumentation/SKILL.md",
+          "stage": "Monitor",
+          "why": "Define useful logs and metrics for the release."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Record checks and remaining blockers."
+        }
+      ]
+    },
+    {
+      "id": "mcp-integration",
+      "title": "Build an MCP integration",
+      "category": "Agents & tools",
+      "description": "Define tool boundaries, implement a scoped connector, and verify access.",
+      "prompt": "Define the external system and minimum required tool permissions. Use the current MCP documentation, avoid exposing credentials and test the tool with harmless sample inputs.",
+      "steps": [
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/mcp-builder/SKILL.md",
+          "stage": "Design",
+          "why": "Specify a focused tool interface and input/output contracts."
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/mcp-developer/SKILL.md",
+          "stage": "Implement",
+          "why": "Work on the supported MCP integration."
+        },
+        {
+          "repository": "Jeffallan/claude-skills",
+          "path": "plugin/skills/security-reviewer/SKILL.md",
+          "stage": "Review",
+          "why": "Check permission scope and secrets handling."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Test authorized read-only behavior before enabling writes."
+        }
+      ]
+    },
+    {
+      "id": "write-skill",
+      "title": "Write your own Claude skill",
+      "category": "Agents & tools",
+      "description": "Turn a recurring task into a narrowly scoped reusable skill.",
+      "prompt": "Select a repeated workflow and define its trigger, inputs, output, steps and permissions. Build an inspectable SKILL.md, document limitations, and validate it on small authorized examples.",
+      "steps": [
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/skill-creator/SKILL.md",
+          "stage": "Author",
+          "why": "Draft the skill structure and targeted description."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/writing-plans/SKILL.md",
+          "stage": "Plan",
+          "why": "Turn the workflow into concrete steps."
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Evaluate",
+          "why": "Test on a small task and report what actually happened."
+        }
+      ]
+    },
+    {
+      "id": "mobile-app",
+      "title": "Build a mobile app",
+      "category": "Design & frontend",
+      "description": "Choose a mobile framework, implement a focused flow and test it.",
+      "prompt": "Build one mobile flow using the existing framework. Check supported devices, responsive layouts, accessibility and state recovery. Choose a framework-specific skill only if it matches the codebase.",
+      "steps": [
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/brainstorming/SKILL.md",
+          "stage": "Define",
+          "why": "Clarify the primary user flow."
+        },
+        {
+          "repository": "vercel-labs/agent-skills",
+          "path": "skills/react-native-skills/SKILL.md",
+          "stage": "React Native",
+          "why": "Use for a React Native project.",
+          "optional": true
+        },
+        {
+          "repository": "twostraws/SwiftUI-Agent-Skill",
+          "path": "swiftui-pro/SKILL.md",
+          "stage": "SwiftUI",
+          "why": "Use instead for a SwiftUI project; do not add both by default.",
+          "optional": true
+        },
+        {
+          "repository": "obra/superpowers",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "stage": "Verify",
+          "why": "Check the actual emulator or device where available."
+        }
+      ]
+    },
+    {
+      "id": "learn-claude",
+      "title": "Learn Claude Code",
+      "category": "Agents & tools",
+      "description": "Start with small guided tasks and build good verification habits.",
+      "prompt": "Use a disposable project. Learn how prompts, project instructions and skills differ; ask the agent to explain before editing and verify its output against the source.",
+      "steps": [
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/academy-guide/SKILL.md",
+          "stage": "Learn",
+          "why": "Find relevant Claude learning material."
+        },
+        {
+          "repository": "OthmanAdi/planning-with-files",
+          "path": "skills/planning-with-files/SKILL.md",
+          "stage": "Organize",
+          "why": "Maintain simple task notes and decisions."
+        },
+        {
+          "repository": "anthropics/skills",
+          "path": "skills/discernment-nudge/SKILL.md",
+          "stage": "Reflect",
+          "why": "Check assumptions and avoid accepting confident errors."
+        }
+      ]
+    }
+  ]
+}

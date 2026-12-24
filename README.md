@@ -6,13 +6,15 @@
 
 The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
 
-[Explore and install skills](https://naviraju.github.io/claude-field-guide/) · [Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
+[Explore and install skills](https://naviraju.github.io/claude-field-guide/) · [Build a toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html) · [Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
 
-## New: interactive skill explorer
+## Interactive skill explorer and toolkit builder
 
 **[Open the interactive explorer →](https://naviraju.github.io/claude-field-guide/)**
 
 Search thousands of skill files and repository leads by keyword, purpose, publisher and evidence level. Open an installation guide on any skill for the exact folder and project destination, with separate clone-and-review and copy steps for Windows or macOS/Linux when the path is suitable. Save a personal shortlist locally and export it as CSV.
+
+Not sure which skill to choose? **[Build a toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html)** from 15 practical workflows. Pick the pieces that match your project and export a tailored source-review and installation checklist, along with a reusable task prompt. The selections link to 45 distinct header-checked skill files from the existing shortlist.
 
 The explorer runs entirely in your browser, using the catalog CSVs in this repository. No API key, account, telemetry or third-party install is required.
 
@@ -73,11 +75,11 @@ The [methodology](METHODOLOGY.md) explains the difference between discovery, a c
 
 | Start with… | Use it to… |
 |---|---|
-| [The developer's toolkit](guides/starter-bundles.md#software-development) | Diagnose bugs, implement changes, verify tests and review diffs |
-| [The maker's toolkit](guides/starter-bundles.md#design-and-frontend) | Design a web interface, build it and check accessibility |
-| [The researcher’s toolkit](guides/starter-bundles.md#research-and-data) | Organize evidence, review literature and validate data |
-| [The game developer's toolkit](guides/starter-bundles.md#game-development) | Plan a playable feature, handle state, and verify behavior in the engine |
-| [The product toolkit](guides/starter-bundles.md#product-and-marketing) | Clarify a problem, draft a brief and test launch assumptions |
+| [The developer's toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html?goal=fix-bug) | Diagnose bugs, implement changes, verify tests and review diffs |
+| [The maker's toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html?goal=build-website) | Design a web interface, build it and check accessibility |
+| [The researcher's toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html?goal=research-review) | Organize evidence, review literature and validate data |
+| [The game developer's toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html?goal=game-feature) | Plan a playable feature, handle state, and verify behavior in the engine |
+| [The product toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html?goal=product-plan) | Clarify a problem, draft a brief and test launch assumptions |
 
 ## Try a small skill you can understand
 

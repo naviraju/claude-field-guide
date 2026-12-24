@@ -25,4 +25,6 @@ jobs:
       - name: Test explorer logic
         run: node --test web/catalog.test.mjs
       - name: Check explorer syntax
-        run: node --check web/app.mjs
+        run: |
+          node --check web/app.mjs
+          node --check web/toolkits.mjs

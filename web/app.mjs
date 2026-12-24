@@ -10,13 +10,16 @@ const openGuides = new Set();
 const platform = /Windows/i.test(navigator.userAgent) ? "powershell" : "bash";
 const savedIds = readSaved();
 const params = new URLSearchParams(location.search);
+const initialGuide=params.get("guide")||"";
+if(initialGuide.startsWith("skill:"))openGuides.add(initialGuide);
 const state = {
   mode: params.get("mode") === "repos" ? "repos" : "skills",
   query: params.get("q") || "",
   category: params.get("category") || "",
   reviewed: params.get("reviewed") === "1",
   publisher: params.get("publisher") || "",
-  savedOnly: false, savedIds,
+  savedOnly: params.get("saved")==="1", savedIds,
+  guide:initialGuide,
   sort: ["name", "repo", "relevance"].includes(params.get("sort")) ? params.get("sort") : "relevance",
   page: 1
 };
@@ -50,6 +53,8 @@ function syncUrl() {
   if (state.reviewed) query.set("reviewed", "1");
   if (state.publisher && state.mode === "skills") query.set("publisher", state.publisher);
   if (state.sort !== "relevance") query.set("sort", state.sort);
+  if(state.savedOnly)query.set("saved","1");
+  if(state.mode==="skills"&&state.guide&&openGuides.has(state.guide))query.set("guide",state.guide);
   history.replaceState(null, "", location.pathname + (query.size ? "?" + query.toString() : ""));
 }
 
@@ -187,11 +192,38 @@ function renderResult(row) {
     guide.type="button";guide.setAttribute("aria-expanded",String(openGuides.has(id)));
     let panel=null;
     const toggle=()=>{if(openGuides.has(id)){panel=renderInstall(row);result.append(panel);}else if(panel){panel.remove();panel=null;} guide.textContent=openGuides.has(id)?"Close guide":"Install guide";guide.setAttribute("aria-expanded",String(openGuides.has(id)));};
-    guide.addEventListener("click",()=>{if(openGuides.has(id))openGuides.delete(id);else openGuides.add(id);toggle();});
+    guide.addEventListener("click",()=>{if(openGuides.has(id)){openGuides.delete(id);if(state.guide===id)state.guide="";}else{openGuides.add(id);state.guide=id;}toggle();syncUrl();});
     actions.append(guide,save);if(url)actions.append(link("Source ↗",url,"open"));
     resultRow.append(details,actions);result.append(resultRow);toggle();
   }else{actions.append(save);if(url)actions.append(link("Source ↗",url,"open"));resultRow.append(details,actions);result.append(resultRow);}
   return result;
+}
+
+
+const goalSuggestions=[
+  [/roblox|luau|game|gameplay|unreal|unity/i,"game-feature","Build a game feature"],
+  [/bug|debug|error|regression|broken|fix/i,"fix-bug","Fix a bug"],
+  [/website|frontend|react|ui\/ux|accessibility|web app/i,"build-website","Build a website"],
+  [/fastapi|backend|api|endpoint/i,"api-service","Build a backend API"],
+  [/excel|spreadsheet|csv|dataset|data analysis|xlsx/i,"data-analysis","Analyze a dataset"],
+  [/paper|literature|research|citation|academic|study/i,"research-review","Conduct a literature review"],
+  [/word|docx|pdf|powerpoint|slides|presentations/i,"documents-slides","Create documents or presentations"],
+  [/marketing|seo|launch|content/i,"marketing-launch","Launch and market a product"],
+  [/roadmap|product|prd/i,"product-plan","Plan a product"],
+  [/devops|docker|deploy|ci\/cd|github actions/i,"devops-release","Ship software responsibly"],
+  [/mcp|connector|integration/i,"mcp-integration","Build an MCP integration"],
+  [/mobile|swiftui|android|ios|react native/i,"mobile-app","Build a mobile app"],
+  [/review|audit|security/i,"code-review","Review a code change"],
+  [/create skill|build skill|skill author/i,"write-skill","Write your own skill"]
+];
+function renderTaskSuggestion(){
+  const box=$("task-suggestion"); if(!box)return;
+  box.replaceChildren();
+  if(state.mode!=="skills"||!state.query.trim()){box.hidden=true;return;}
+  const goal=goalSuggestions.find(([pattern])=>pattern.test(state.query));
+  if(!goal){box.hidden=true;return;}
+  const a=el("a","","Open toolkit: "+goal[2]+" →");a.href="toolkits.html?goal="+encodeURIComponent(goal[1]);
+  box.append("Looking for a workflow? ",a);box.hidden=false;
 }
 
 function redraw() {
@@ -207,6 +239,7 @@ function redraw() {
   if (!ready) return;
   renderCategories();
   renderPublisher();
+  renderTaskSuggestion();
   const matches = filterRecords(catalog[state.mode], state);
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   state.page = Math.min(Math.max(1, state.page), pages);
@@ -217,7 +250,7 @@ function redraw() {
   results.replaceChildren();
   if (matches.length === 0) {
     const empty = el("div", "empty");
-    empty.append(el("strong", "", "No matches. "), "Try a shorter query, another purpose, or turn off the evidence filter.");
+    const a=el("a","","choose a guided toolkit");a.href="toolkits.html";empty.append(el("strong", "", "No matches. "), "Try a shorter query, another purpose, turn off the evidence filter, or ",a,".");
     results.append(empty);
   } else {
     const fragment = document.createDocumentFragment();
@@ -232,7 +265,7 @@ function redraw() {
 
 function setMode(mode) {
   if (mode === state.mode) return;
-  state.mode = mode; state.category = ""; state.publisher = ""; state.page = 1;
+  state.mode = mode; state.category = ""; state.publisher = ""; state.guide=""; state.page = 1;
   redraw();
 }
 
@@ -243,7 +276,7 @@ $("mode-repos").addEventListener("click", () => setMode("repos"));
 $("reviewed").addEventListener("change", event => { state.reviewed = event.target.checked; state.page = 1; redraw(); });
 $("sort").addEventListener("change", event => { state.sort = event.target.value; state.page = 1; redraw(); });
 $("clear").addEventListener("click", () => {
-  state.query = ""; state.category = ""; state.publisher=""; state.savedOnly=false; state.reviewed = false; state.sort = "relevance"; state.page = 1;
+  state.query = ""; state.category = ""; state.publisher=""; state.savedOnly=false; state.reviewed = false; state.guide="";openGuides.clear(); state.sort = "relevance"; state.page = 1;
   $("search").value = ""; redraw();
 });
 $("publisher").addEventListener("change",event=>{state.publisher=event.target.value;state.page=1;redraw();});

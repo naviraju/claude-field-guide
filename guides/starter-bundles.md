@@ -1,5 +1,7 @@
 # Recommended starter bundles
 
+**[Open the interactive toolkit builder](https://naviraju.github.io/claude-field-guide/toolkits.html)** to select individual skills, see their exact source files and generate a review-first setup checklist. The toolkits are suggestions, not tested installations.
+
 You rarely need every skill in a collection. Start with two or three relevant techniques, read the upstream instructions, and keep only the ones you actually use. These are workflow suggestions grounded in the shortlist, not validated installations or a ranking.
 
 ## Software development

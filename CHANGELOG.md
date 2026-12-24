@@ -1,5 +1,11 @@
 # Changelog
 
+## Guided toolkits update — December 2026
+
+- Added 15 task-oriented workflows backed by 45 distinct checked-header skills.
+- Added optional skill selection, shareable workflow links, exact install-guide links, local saved selection and Markdown implementation plans.
+- Added task suggestions in explorer search and validation of toolkit references.
+
 ## Discovery and installation update — December 2026
 
 - Added exact source publisher filtering, local saved lists, CSV export and per-skill installation cards with Windows and Unix shell examples for eligible paths.
