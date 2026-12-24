@@ -4,11 +4,15 @@
 
 The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
 
-[Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
+[Explore and install skills](https://naviraju.github.io/claude-field-guide/) · [Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
 
 ## New: interactive skill explorer
 
-Search thousands of skill files and repository leads by keyword, purpose, publisher and evidence level. The explorer runs entirely in your browser, using the catalog CSVs in this repository. No API key, account, telemetry or third-party install is required.
+**[Open the interactive explorer →](https://naviraju.github.io/claude-field-guide/)**
+
+Search thousands of skill files and repository leads by keyword, purpose, publisher and evidence level. Open an installation guide on any skill for the exact folder and project destination, with separate clone-and-review and copy steps for Windows or macOS/Linux when the path is suitable. Save a personal shortlist locally and export it as CSV.
+
+The explorer runs entirely in your browser, using the catalog CSVs in this repository. No API key, account, telemetry or third-party install is required.
 
 To run it locally, clone the repository and serve the repository root:
 
@@ -31,6 +35,8 @@ Open [http://localhost:8000](http://localhost:8000). See [Explorer guide](web/RE
 | Find repositories, plugin collections, tools and resources | [Collections and ecosystem projects](guides/collections.md) |
 | Learn how to combine skills for real work | [Workflow recipes](guides/workflows.md) |
 | Check an unfamiliar skill before running it | [Review checklist](guides/evaluate-skills.md) |
+| Install or use a skill on your machine | [Installation playbook](guides/installation-playbook.md) |
+| Browse by publisher | [Source directory](catalog/sources.md) |
 | Design a reusable skill for your own workflow | [Build a skill from scratch](guides/build-a-skill.md) |
 | Choose a focused starting toolkit | [Recommended workflow bundles](guides/starter-bundles.md) |
 
@@ -99,6 +105,6 @@ The search reads the local CSV files; it does not download anything or run third
 
 ## Contribute
 
-Found a useful skill, a dead link, or a better classification? Please open an issue or pull request. See [CONTRIBUTING.md](CONTRIBUTING.md). A well-explained correction beats a large unverified list.
+Found a useful skill, a dead link, or a better classification? Please open an issue or pull request. See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md), and [project design notes](guides/project-design-notes.md). Run `python scripts/build_catalog.py --write` after changes to the CSVs to regenerate the manifest and source directory. A well-explained correction beats a large unverified list.
 
 This is an independent, AI-assisted research and documentation project, not affiliated with Anthropic. Names and links belong to their respective projects. The [MIT license](LICENSE) covers this guide's original material; upstream material remains under its own terms.

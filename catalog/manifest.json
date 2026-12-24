@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "skill_files": [
+    "catalog/skills-01.csv",
+    "catalog/skills-02.csv",
+    "catalog/skills-03.csv",
+    "catalog/skills-04.csv",
+    "catalog/skills-05.csv",
+    "catalog/skills-06.csv",
+    "catalog/skills-07.csv",
+    "catalog/skills-08.csv",
+    "catalog/skills-09.csv",
+    "catalog/skills-10.csv"
+  ],
+  "repository_file": "catalog/repositories.csv",
+  "counts": {
+    "skills": 3860,
+    "repositories": 1625,
+    "checked_headers": 95,
+    "categories": 21,
+    "sources": 34
+  },
+  "categories": {
+    "AI and APIs": 601,
+    "Creative and media": 151,
+    "Data and analytics": 54,
+    "Design and frontend": 203,
+    "DevOps": 88,
+    "Documents": 25,
+    "Finance and operations": 95,
+    "Game development": 66,
+    "Integrations": 894,
+    "Learning": 2,
+    "Marketing": 176,
+    "MCP and automation": 46,
+    "Mobile development": 31,
+    "Planning": 59,
+    "Product and business": 540,
+    "Research": 299,
+    "Security and privacy": 129,
+    "Skill building": 49,
+    "Software engineering": 242,
+    "Testing and QA": 71,
+    "Writing and communication": 39
+  },
+  "sources": [
+    {
+      "repository": "Aaronontheweb/dotnet-skills",
+      "skills": 41,
+      "checked": 0,
+      "primary_categories": [
+        "Software engineering",
+        "Testing and QA",
+        "Design and frontend"
+      ]
+    },
+    {
+      "repository": "addyosmani/agent-skills",
+      "skills": 26,
+      "checked": 6,
+      "primary_categories": [
+        "Software engineering",
+        "Planning",
+        "Testing and QA"
+      ]
+    },
+    {
+      "repository": "affaan-m/ECC",
+      "skills": 329,
+      "checked": 0,
+      "primary_categories": [
+        "Product and business",
+        "Testing and QA",
+        "AI and APIs"
+      ]
+    },
+    {
+      "repository": "akin-ozer/cc-devops-skills",
+      "skills": 31,
+      "checked": 2,
+      "primary_categories": [
+        "DevOps"
+      ]
+    },
+    {
+      "repository": "alirezarezvani/claude-skills",
+      "skills": 407,
+      "checked": 0,
+      "primary_categories": [
+        "Product and business",
+        "Marketing",
+        "AI and APIs"
+      ]
+    },
+    {
+      "repository": "anthropics/claude-cookbooks",
+      "skills": 3,
+      "checked": 0,
+      "primary_categories": [
+        "Finance and operations",
+        "Marketing"
+      ]
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "skills": 58,
+      "checked": 0,
+      "primary_categories": [
+        "Skill building",
+        "Security and privacy",
+        "MCP and automation"
+      ]
+    },
+    {
+      "repository": "anthropics/financial-services",
+      "skills": 64,
+      "checked": 0,
+      "primary_categories": [
+        "Finance and operations",
+        "AI and APIs",
+        "Research"
+      ]
+    },
+    {
+      "repository": "anthropics/knowledge-work-plugins",
+      "skills": 243,
+      "checked": 9,
+      "primary_categories": [
+        "Integrations",
+        "Product and business",
+        "Marketing"
+      ]
+    },
+    {
+      "repository": "anthropics/life-sciences",
+      "skills": 4,
+      "checked": 0,
+      "primary_categories": [
+        "Research"
+      ]
+    },
+    {
+      "repository": "anthropics/skills",
+      "skills": 19,
+      "checked": 19,
+      "primary_categories": [
+        "Design and frontend",
+        "Documents",
+        "Creative and media"
+      ]
+    },
+    {
+      "repository": "ComposioHQ/awesome-claude-skills",
+      "skills": 863,
+      "checked": 0,
+      "primary_categories": [
+        "Integrations",
+        "Product and business",
+        "Documents"
+      ]
+    },
+    {
+      "repository": "coreyhaines31/marketingskills",
+      "skills": 53,
+      "checked": 7,
+      "primary_categories": [
+        "Marketing",
+        "Creative and media",
+        "Writing and communication"
+      ]
+    },
+    {
+      "repository": "czlonkowski/n8n-skills",
+      "skills": 15,
+      "checked": 0,
+      "primary_categories": [
+        "MCP and automation",
+        "Data and analytics"
+      ]
+    },
+    {
+      "repository": "deanpeters/Product-Manager-Skills",
+      "skills": 97,
+      "checked": 6,
+      "primary_categories": [
+        "Product and business",
+        "Planning",
+        "Design and frontend"
+      ]
+    },
+    {
+      "repository": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+      "skills": 3,
+      "checked": 1,
+      "primary_categories": [
+        "Game development"
+      ]
+    },
+    {
+      "repository": "EveryInc/compound-engineering-plugin",
+      "skills": 39,
+      "checked": 3,
+      "primary_categories": [
+        "Software engineering",
+        "Testing and QA",
+        "Planning"
+      ]
+    },
+    {
+      "repository": "garrytan/gstack",
+      "skills": 74,
+      "checked": 0,
+      "primary_categories": [
+        "Software engineering",
+        "Design and frontend",
+        "Planning"
+      ]
+    },
+    {
+      "repository": "Imbad0202/academic-research-skills",
+      "skills": 5,
+      "checked": 3,
+      "primary_categories": [
+        "Research",
+        "DevOps"
+      ]
+    },
+    {
+      "repository": "Jeffallan/claude-skills",
+      "skills": 71,
+      "checked": 11,
+      "primary_categories": [
+        "Software engineering",
+        "DevOps",
+        "AI and APIs"
+      ]
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "skills": 176,
+      "checked": 6,
+      "primary_categories": [
+        "Research",
+        "Data and analytics",
+        "MCP and automation"
+      ]
+    },
+    {
+      "repository": "mattpocock/skills",
+      "skills": 39,
+      "checked": 3,
+      "primary_categories": [
+        "Software engineering",
+        "Writing and communication",
+        "Planning"
+      ]
+    },
+    {
+      "repository": "MengTo/Skills",
+      "skills": 310,
+      "checked": 0,
+      "primary_categories": [
+        "Design and frontend",
+        "Creative and media",
+        "Game development"
+      ]
+    },
+    {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "skills": 7,
+      "checked": 1,
+      "primary_categories": [
+        "Design and frontend",
+        "Documents",
+        "Marketing"
+      ]
+    },
+    {
+      "repository": "NVIDIA/skills",
+      "skills": 592,
+      "checked": 0,
+      "primary_categories": [
+        "AI and APIs",
+        "Research",
+        "Creative and media"
+      ]
+    },
+    {
+      "repository": "obra/superpowers",
+      "skills": 15,
+      "checked": 7,
+      "primary_categories": [
+        "Software engineering",
+        "Testing and QA",
+        "Planning"
+      ]
+    },
+    {
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "skills": 98,
+      "checked": 2,
+      "primary_categories": [
+        "AI and APIs",
+        "Research",
+        "Data and analytics"
+      ]
+    },
+    {
+      "repository": "OthmanAdi/planning-with-files",
+      "skills": 1,
+      "checked": 1,
+      "primary_categories": [
+        "Planning"
+      ]
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "skills": 1,
+      "checked": 1,
+      "primary_categories": [
+        "Design and frontend"
+      ]
+    },
+    {
+      "repository": "trailofbits/skills",
+      "skills": 98,
+      "checked": 0,
+      "primary_categories": [
+        "Security and privacy"
+      ]
+    },
+    {
+      "repository": "twostraws/SwiftUI-Agent-Skill",
+      "skills": 1,
+      "checked": 1,
+      "primary_categories": [
+        "Mobile development"
+      ]
+    },
+    {
+      "repository": "vercel-labs/agent-skills",
+      "skills": 9,
+      "checked": 5,
+      "primary_categories": [
+        "Design and frontend",
+        "DevOps",
+        "Mobile development"
+      ]
+    },
+    {
+      "repository": "vercel-labs/skills",
+      "skills": 1,
+      "checked": 1,
+      "primary_categories": [
+        "Skill building"
+      ]
+    },
+    {
+      "repository": "wondelai/skills",
+      "skills": 67,
+      "checked": 0,
+      "primary_categories": [
+        "Product and business",
+        "Design and frontend",
+        "Software engineering"
+      ]
+    }
+  ]
+}

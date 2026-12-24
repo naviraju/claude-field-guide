@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv, filterRecords, categoryCounts, safeSourceUrl, isReviewed } from "./catalog.mjs";
+import { parseCsv, filterRecords, categoryCounts, safeSourceUrl, isReviewed, installationPlan, recordId, exportSavedCsv, publisherCounts } from "./catalog.mjs";
 import { readFileSync } from "node:fs";
 
 test("CSV parser keeps commas, quotes, CRLF and multiline values", () => {
@@ -36,7 +36,9 @@ test("source links accept only matching GitHub source paths", () => {
 
 test("full catalog can be parsed; sources, records, evidence and counts align", () => {
   const read = path => parseCsv(readFileSync(new URL("../catalog/" + path,import.meta.url),"utf8"));
-  const records = Array.from({length:10},(_,i)=>read("skills-"+String(i+1).padStart(2,"0")+".csv")).flat();
+  const manifest=JSON.parse(readFileSync(new URL("../catalog/manifest.json",import.meta.url),"utf8"));
+  const records=manifest.skill_files.flatMap(path=>read(path.replace(/^catalog\//,"")));
+  assert.equal(manifest.counts.skills,records.length);
   const repos = read("repositories.csv");
   const names = new Set(repos.map(row => row.repository.toLowerCase()));
   const ids = new Set(records.map(row => row.repository.toLowerCase()+"\0"+row.path));
@@ -48,4 +50,29 @@ test("full catalog can be parsed; sources, records, evidence and counts align", 
   const checked = filterRecords(records,{mode:"skills",reviewed:true});
   assert.equal(checked.length,records.filter(row=>row.evidence==="skill-intro-confirmed").length);
   assert.ok(checked.length > 0);
+});
+
+test("install plan uses exact safe source, folder and branch, with separate non-overwriting copies", ()=>{
+  const row={...skills[0],branch:"main"};
+  const plan=installationPlan(row);
+  assert.equal(plan.folder,"skills/review-diff");
+  assert.equal(plan.destination,".claude/skills/review-diff");
+  assert.ok(plan.commands.powershell.clone.includes("git clone"));
+  assert.ok(plan.commands.powershell.copy.includes("Copy-Item -LiteralPath"));
+  assert.ok(plan.commands.powershell.copy.includes("Test-Path -LiteralPath"));
+  assert.ok(plan.commands.bash.copy.includes("if [ ! -e"));
+  const root=installationPlan({...row,path:"SKILL.md"});
+  assert.equal(root.commands,null);
+  assert.equal(installationPlan({...row,path:"../SKILL.md"}),null);
+  assert.equal(installationPlan({...row,branch:"main; bad"}).commands,null);
+  assert.equal(installationPlan({...row,url:"javascript:alert(1)"}),null);
+});
+test("publisher and local saved filters cooperate", ()=>{
+  const ids=new Set([recordId(skills[1],"skills")]);
+  assert.deepEqual(filterRecords(skills,{mode:"skills",publisher:"owner/one"}),[skills[0]]);
+  assert.deepEqual(filterRecords(skills,{mode:"skills",savedOnly:true,savedIds:ids}),[skills[1]]);
+  assert.deepEqual(publisherCounts(skills),[["owner/one",1],["owner/two",1]]);
+  const exported=parseCsv(exportSavedCsv(skills,[],ids));
+  assert.equal(exported.length,1);
+  assert.equal(exported[0].name,skills[1].name);
 });

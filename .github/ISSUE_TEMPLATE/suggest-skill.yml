@@ -1,0 +1,44 @@
+name: Suggest a skill
+description: Suggest one new skill source with a clear use case and evidence
+title: "[Skill] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Exact upstream SKILL.md URL
+      description: Link to the skill source file, not just a homepage.
+      placeholder: https://github.com/owner/repo/blob/main/skills/example/SKILL.md
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Use case
+      description: What concrete task does it help with, and who would use it?
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: What have you actually checked?
+      options:
+        - Exact source path
+        - Skill introduction
+        - Complete skill instructions
+        - Hands-on test (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Compatibility, license, prerequisites or test details
+      description: State any unknowns; do not invent or reveal secrets.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the existing catalog and open issues for this source.
+          required: true
+        - label: I am recommending a specific source and have not copied third-party contents.
+          required: true

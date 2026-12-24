@@ -83,6 +83,8 @@ export function filterRecords(records, state) {
   const candidates = [];
   for (const row of records) {
     if (state.category && !categoriesFor(row, mode).includes(state.category)) continue;
+    if (mode === "skills" && state.publisher && row.repository !== state.publisher) continue;
+    if (state.savedOnly && !state.savedIds?.has(recordId(row, mode))) continue;
     if (state.reviewed && !isReviewed(row, mode)) continue;
     const title = normalize(name(row));
     const repository = normalize(row.repository);
@@ -103,4 +105,71 @@ export function filterRecords(records, state) {
     if (state.sort === "repo") return a.row.repository.localeCompare(b.row.repository) || byName;
     return b.score - a.score || byName;
   }).map(item => item.row);
+}
+
+export function recordId(row, mode) {
+  return mode === "repos" ? "repo:" + row.repository.toLowerCase() : "skill:" + row.repository.toLowerCase() + "/" + row.path;
+}
+
+export function publisherCounts(records) {
+  const counts = new Map();
+  for (const row of records) counts.set(row.repository, (counts.get(row.repository) || 0) + 1);
+  return [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+
+const posixQuote = value => "'" + value.replace(/'/g, "'\"'\"'") + "'";
+const psQuote = value => "'" + value.replace(/'/g, "''") + "'";
+
+export function installationPlan(row) {
+  const source = safeSourceUrl(row, "skills");
+  if (!source) return null;
+  const parts = row.path.split("/");
+  if (parts.at(-1) !== "SKILL.md" || parts.some(p=>!p || p==="." || p===".." || p.includes("\\"))) return null;
+  const folder = parts.slice(0,-1).join("/");
+  const localName = parts.length > 1 ? parts.at(-2) : "";
+  const validName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(localName) && localName.length <= 64;
+  const folderUrl = "https://github.com/" + row.repository + (folder ? "/tree/" + encodeURIComponent(row.branch) + "/" + folder.split("/").map(encodeURIComponent).join("/") : "");
+  const plan = {source,folder,folderUrl,localName,destination:validName?".claude/skills/"+localName:".claude/skills/<chosen-skill-name>",commands:null};
+  // Only synthesize commands for simple, valid paths; otherwise provide manual instructions.
+  const safeBranch=/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(row.branch) && !row.branch.includes("..");
+  const safeParts=parts.every(p=>/^[A-Za-z0-9._-]+$/.test(p));
+  if (!safeBranch || !safeParts || !validName) return plan;
+  const checkout = row.repository.replace("/","--");
+  const url = "https://github.com/" + row.repository + ".git";
+  const homePath = 'claude-skill-review/' + checkout;
+  const target = ".claude/skills/" + localName;
+  const bashClone = 'mkdir -p "$HOME/claude-skill-review"\n' +
+    "git clone --depth 1 --single-branch --branch " + posixQuote(row.branch) + " " + posixQuote(url) + ' "$HOME/' + homePath + '"';
+  const bashCopy = 'mkdir -p .claude/skills\n' +
+    "if [ ! -e " + posixQuote(target) + " ]; then\n" +
+    '  cp -R "$HOME/' + homePath + "/" + folder + '" ' + posixQuote(target) + "\n" +
+    "else\n  printf 'Destination already exists; inspect it first.\\n'\nfi";
+  const windowsHome = "claude-skill-review";
+  const psClone = "$reviewRoot = Join-Path $HOME " + psQuote(windowsHome) + "\n" +
+    "New-Item -ItemType Directory -Force -Path $reviewRoot | Out-Null\n" +
+    "$checkout = Join-Path $reviewRoot " + psQuote(checkout) + "\n" +
+    "git clone --depth 1 --single-branch --branch " + psQuote(row.branch) + " " + psQuote(url) + " $checkout";
+  const psCopy = "$source = Join-Path $HOME " + psQuote((homePath + "/" + folder).replace(/\//g,"\\")) + "\n" +
+    "$destination = " + psQuote(target.replace(/\//g,"\\")) + "\n" +
+    "New-Item -ItemType Directory -Force -Path '.claude\\skills' | Out-Null\n" +
+    "if (-not (Test-Path -LiteralPath $destination)) {\n" +
+    "  Copy-Item -LiteralPath $source -Destination $destination -Recurse\n" +
+    "} else { Write-Warning 'Destination already exists; inspect it first.' }";
+  plan.commands={bash:{clone:bashClone,copy:bashCopy},powershell:{clone:psClone,copy:psCopy}};
+  return plan;
+}
+
+export function exportSavedCsv(skills, repos, ids) {
+  const escape = value => {
+    // Cells are treated as text to reduce spreadsheet formula execution risk.
+    const s=String(value??"");
+    return '"' + (/^[=+@-]/.test(s)?"'"+s:s).replace(/"/g,'""') + '"';
+  };
+  const rows = [["kind","name","category","repository","source","evidence"]];
+  for (const [records,mode] of [[skills,"skills"],[repos,"repos"]]) {
+    for (const row of records) if(ids.has(recordId(row,mode))) {
+      rows.push([mode==="skills"?"skill":"repository",row.name||row.repository,categoriesFor(row,mode).join(";"),row.repository,safeSourceUrl(row,mode)||"",row.evidence]);
+    }
+  }
+  return rows.map(row=>row.map(escape).join(",")).join("\n")+"\n";
 }

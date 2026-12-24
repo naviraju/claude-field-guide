@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Search the live catalog
+    url: https://naviraju.github.io/claude-field-guide/
+    about: Check whether a skill or repository is already indexed.
+  - name: Reporting security problems
+    url: https://github.com/naviraju/claude-field-guide/blob/main/SECURITY.md
+    about: Read the security guidance before posting sensitive details.

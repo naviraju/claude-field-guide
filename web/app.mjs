@@ -1,20 +1,27 @@
-import { parseCsv, categoriesFor, categoryCounts, isReviewed, evidenceLabel, safeSourceUrl, filterRecords } from "./catalog.mjs";
+import { parseCsv, categoriesFor, categoryCounts, isReviewed, evidenceLabel, safeSourceUrl, filterRecords, recordId, publisherCounts, installationPlan, exportSavedCsv } from "./catalog.mjs";
 
 const $ = id => document.getElementById(id);
 const count = n => n.toLocaleString("en-US");
 const pageSize = 18;
 const catalog = { skills: [], repos: [] };
+const storageKey = "claude-field-guide-saved-v1";
+const readSaved = () => { try { const value = JSON.parse(localStorage.getItem(storageKey) || "[]"); return new Set(Array.isArray(value) ? value.filter(v=>typeof v==="string") : []); } catch { return new Set(); } };
+const openGuides = new Set();
+const platform = /Windows/i.test(navigator.userAgent) ? "powershell" : "bash";
+const savedIds = readSaved();
 const params = new URLSearchParams(location.search);
 const state = {
   mode: params.get("mode") === "repos" ? "repos" : "skills",
   query: params.get("q") || "",
   category: params.get("category") || "",
   reviewed: params.get("reviewed") === "1",
+  publisher: params.get("publisher") || "",
+  savedOnly: false, savedIds,
   sort: ["name", "repo", "relevance"].includes(params.get("sort")) ? params.get("sort") : "relevance",
   page: 1
 };
 let ready = false;
-let error = false;
+
 const el = (tag, className, text) => {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -41,6 +48,7 @@ function syncUrl() {
   if (state.query) query.set("q", state.query);
   if (state.category) query.set("category", state.category);
   if (state.reviewed) query.set("reviewed", "1");
+  if (state.publisher && state.mode === "skills") query.set("publisher", state.publisher);
   if (state.sort !== "relevance") query.set("sort", state.sort);
   history.replaceState(null, "", location.pathname + (query.size ? "?" + query.toString() : ""));
 }
@@ -62,11 +70,87 @@ function renderCategories() {
   for (const [category, n] of counts) list.append(categoryButton(category, category, n));
 }
 
+function updateSaved() {
+  $("saved-count").textContent = count(savedIds.size);
+  $("saved-toggle").setAttribute("aria-pressed", String(state.savedOnly));
+  $("export-saved").disabled = savedIds.size === 0;
+}
+function persistSaved() {
+  try { localStorage.setItem(storageKey, JSON.stringify([...savedIds])); } catch {/* still usable for the session */}
+}
+function renderPublisher() {
+  const select = $("publisher");
+  $("publisher-field").hidden = state.mode !== "skills";
+  if (state.mode !== "skills") return;
+  if (select.options.length <= 1) {
+    for (const [name,n] of publisherCounts(catalog.skills)) {
+      const option = el("option", "", name + " (" + count(n) + ")");
+      option.value = name; select.append(option);
+    }
+  }
+  select.value = state.publisher;
+}
+function commandBox(title, command) {
+  const box = el("div", "command-box");
+  const top = el("div", "command-top");
+  const copy = el("button", "copy-button", "Copy");
+  copy.type = "button";
+  const output = el("pre", "", command);
+  const status = el("span","copy-status","");
+  status.setAttribute("role","status");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(command); status.textContent = "Copied"; }
+    catch { status.textContent = "Select the command text and copy it manually."; }
+  });
+  top.append(el("span","",title),copy);
+  box.append(top,output,status);
+  return box;
+}
+function renderInstall(row) {
+  const panel = el("div","install-panel");
+  panel.append(el("h4","","Use this skill"));
+  const plan = installationPlan(row);
+  if (!plan) {
+    panel.append(el("p","","A direct installation path could not be generated for this entry. Read the upstream instructions and use the project's documented installation method."));
+    return panel;
+  }
+  const warning = el("p","warning","Read the entire skill and referenced scripts, check the license, and confirm Claude Code compatibility. These commands copy files; they do not certify or run a skill.");
+  panel.append(warning);
+  const list=el("ol");
+  const first=el("li"); first.append("Open and inspect ",link("SKILL.md",plan.source)," and the ",link("source folder",plan.folderUrl),". Follow any upstream-specific setup instructions.");
+  const second=el("li"); second.append("For a standalone Claude Code project skill, copy the folder ",el("code","",plan.folder||"(repository root)")," to ",el("code","",plan.destination),". Preserve needed support files; do not copy the whole repository if the skill is at its root.");
+  const third=el("li"); third.append("Open Claude Code in the project and ask it to use the skill on a disposable task. Check its actual frontmatter name; the slash command may differ. Do not grant extra permissions automatically.");
+  list.append(first,second,third); panel.append(list);
+  if (!plan.commands) {
+    panel.append(el("p","","This source uses a root-level, nonstandard, or special-character path. Use the upstream instructions or copy the required files manually after reviewing them."));
+  } else {
+    const tabs=el("div","install-tabs"); const commands=el("div");
+    const osButtons = [["powershell","Windows PowerShell"],["bash","macOS / Linux"]];
+    let selection=platform;
+    const update=()=>{
+      commands.replaceChildren();
+      const code=plan.commands[selection];
+      commands.append(el("div","step-title","1. Download a review copy (Git required)"),
+        commandBox(selection==="powershell"?"PowerShell":"Terminal",code.clone),
+        el("p","","Inspect the downloaded source folder before copying. If this review copy already exists, inspect or update it instead of cloning over it."),
+        el("div","step-title","2. After review, run in your own project root"),
+        commandBox(selection==="powershell"?"PowerShell":"Terminal",code.copy));
+      for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.platform===selection));
+    };
+    for(const [value,label] of osButtons){const b=el("button","",label);b.type="button";b.dataset.platform=value;b.addEventListener("click",()=>{selection=value;update()});tabs.append(b);}
+    panel.append(tabs,commands);update();
+  }
+  panel.append(el("p","","Version note: these paths refer to the observed branch. For repeatable use, inspect and pin a specific upstream commit or release."));
+  return panel;
+}
+
 function renderResult(row) {
   const type = state.mode;
   const checked = isReviewed(row, type);
   const url = safeSourceUrl(row, type);
   const result = el("article", "result");
+  const resultRow = el("div", "result-row");
+  const actions = el("div","result-actions");
   const details = el("div", "result-main");
   const title = el("h3");
   const label = row.name || row.repository;
@@ -90,8 +174,23 @@ function renderResult(row) {
     tags.append(path);
   }
   details.append(tags);
-  result.append(details);
-  if (url) result.append(link("Source ↗", url, "open"));
+  const id=recordId(row,type);
+  const save=el("button","action-button",savedIds.has(id)?"★ Saved":"☆ Save");
+  save.type="button";save.setAttribute("aria-pressed",String(savedIds.has(id)));
+  save.addEventListener("click",()=>{
+    if(savedIds.has(id))savedIds.delete(id);else savedIds.add(id);
+    persistSaved();updateSaved();
+    if(state.savedOnly)redraw();else{save.textContent=savedIds.has(id)?"★ Saved":"☆ Save";save.setAttribute("aria-pressed",String(savedIds.has(id)));}
+  });
+  if(type==="skills"){
+    const guide=el("button","action-button primary", openGuides.has(id)?"Close guide":"Install guide");
+    guide.type="button";guide.setAttribute("aria-expanded",String(openGuides.has(id)));
+    let panel=null;
+    const toggle=()=>{if(openGuides.has(id)){panel=renderInstall(row);result.append(panel);}else if(panel){panel.remove();panel=null;} guide.textContent=openGuides.has(id)?"Close guide":"Install guide";guide.setAttribute("aria-expanded",String(openGuides.has(id)));};
+    guide.addEventListener("click",()=>{if(openGuides.has(id))openGuides.delete(id);else openGuides.add(id);toggle();});
+    actions.append(guide,save);if(url)actions.append(link("Source ↗",url,"open"));
+    resultRow.append(details,actions);result.append(resultRow);toggle();
+  }else{actions.append(save);if(url)actions.append(link("Source ↗",url,"open"));resultRow.append(details,actions);result.append(resultRow);}
   return result;
 }
 
@@ -104,14 +203,16 @@ function redraw() {
   $("reviewed").checked = state.reviewed;
   $("sort").value = state.sort;
   syncUrl();
+  updateSaved();
   if (!ready) return;
   renderCategories();
+  renderPublisher();
   const matches = filterRecords(catalog[state.mode], state);
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   state.page = Math.min(Math.max(1, state.page), pages);
   const noun = state.mode === "skills" ? "skills" : "repositories";
-  $("result-count").textContent = count(matches.length) + " " + noun + " found";
-  $("filter-label").textContent = state.category || "All categories";
+  $("result-count").textContent = count(matches.length) + " " + (matches.length===1?(state.mode==="skills"?"skill":"repository"):noun) + " found";
+  $("filter-label").textContent = [state.category || "All categories",state.mode==="skills"&&state.publisher?state.publisher:"",state.savedOnly?"Saved only":""].filter(Boolean).join(" · ");
   const results = $("results");
   results.replaceChildren();
   if (matches.length === 0) {
@@ -131,7 +232,7 @@ function redraw() {
 
 function setMode(mode) {
   if (mode === state.mode) return;
-  state.mode = mode; state.category = ""; state.page = 1;
+  state.mode = mode; state.category = ""; state.publisher = ""; state.page = 1;
   redraw();
 }
 
@@ -142,17 +243,29 @@ $("mode-repos").addEventListener("click", () => setMode("repos"));
 $("reviewed").addEventListener("change", event => { state.reviewed = event.target.checked; state.page = 1; redraw(); });
 $("sort").addEventListener("change", event => { state.sort = event.target.value; state.page = 1; redraw(); });
 $("clear").addEventListener("click", () => {
-  state.query = ""; state.category = ""; state.reviewed = false; state.sort = "relevance"; state.page = 1;
+  state.query = ""; state.category = ""; state.publisher=""; state.savedOnly=false; state.reviewed = false; state.sort = "relevance"; state.page = 1;
   $("search").value = ""; redraw();
+});
+$("publisher").addEventListener("change",event=>{state.publisher=event.target.value;state.page=1;redraw();});
+$("saved-toggle").addEventListener("click",()=>{state.savedOnly=!state.savedOnly;state.page=1;redraw();});
+$("export-saved").addEventListener("click",()=>{
+  if(!ready||!savedIds.size)return;
+  const blob=new Blob([exportSavedCsv(catalog.skills,catalog.repos,savedIds)],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=el("a");
+  a.href=url;a.download="claude-field-guide-saved.csv";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $("previous").addEventListener("click", () => { state.page--; redraw(); $("result-count").scrollIntoView({block:"start"}); });
 $("next").addEventListener("click", () => { state.page++; redraw(); $("result-count").scrollIntoView({block:"start"}); });
 redraw();
 
-Promise.all([
-  Promise.all(Array.from({length: 10}, (_, i) => loadCsv("catalog/skills-" + String(i + 1).padStart(2, "0") + ".csv"))),
-  loadCsv("catalog/repositories.csv")
-]).then(([parts, repos]) => {
+fetch("catalog/manifest.json").then(response => {
+  if (!response.ok) throw new Error("Catalog manifest unavailable");
+  return response.json();
+}).then(manifest => {
+  if (manifest.schema_version!==1 || !Array.isArray(manifest.skill_files) || !manifest.skill_files.every(path=>/^catalog\/skills-\d+\.csv$/.test(path)) || manifest.repository_file!=="catalog/repositories.csv") throw new Error("Invalid catalog manifest");
+  return Promise.all([Promise.all(manifest.skill_files.map(loadCsv)),loadCsv(manifest.repository_file)]);
+}).then(([parts, repos]) => {
   catalog.skills = parts.flat();
   catalog.repos = repos;
   $("skill-count").textContent = count(catalog.skills.length);
@@ -160,10 +273,10 @@ Promise.all([
   $("reviewed-count").textContent = count(catalog.skills.filter(row => isReviewed(row, "skills")).length);
   $("category-count").textContent = count(categoryCounts(catalog.skills, "skills").length);
   if (state.category && !categoryCounts(catalog[state.mode], state.mode).some(([category]) => category === state.category)) state.category = "";
+  if(state.publisher && !publisherCounts(catalog.skills).some(([name])=>name===state.publisher)) state.publisher="";
   ready = true;
   redraw();
 }).catch(reason => {
-  error = true;
   $("result-count").textContent = "Catalog could not be loaded";
   $("categories").replaceChildren(el("p", "", "Catalog unavailable."));
   const box = $("load-error");

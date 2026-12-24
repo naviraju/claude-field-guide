@@ -1,0 +1,26 @@
+name: Explorer bug
+description: Report an issue with search, filters, saved lists or installation guidance
+title: "[Explorer] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the observed behavior and the query/filters you used.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context
+      description: Do not include credentials, private data or sensitive files.

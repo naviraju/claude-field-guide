@@ -1,0 +1,30 @@
+name: Catalog correction
+description: Report a stale path, wrong category, duplicate or inaccurate evidence label
+title: "[Catalog] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Affected skill or repository
+      description: Include the source URL or catalog path.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Correction type
+      options:
+        - Broken or renamed source
+        - Incorrect category
+        - Duplicate entry
+        - Incorrect evidence or description
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Evidence and proposed correction
+      description: Explain what you checked and include a replacement link if applicable.
+    validations:
+      required: true

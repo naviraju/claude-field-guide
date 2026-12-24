@@ -15,10 +15,13 @@ Thanks for helping keep the guide useful. Corrections, additions for underrepres
 
 The CSV files are the searchable source index; the Markdown purpose pages are browseable views. For an addition, keep both consistent and update counts in the catalog and guide as needed. Put a new source in the repository index with its evidence label. If you are not sure of the correct category, explain the uncertainty in the PR.
 
+The issue templates distinguish skill suggestions, catalog corrections, and explorer bugs. Search existing issues before opening a new one. After changing the canonical CSV, run `python scripts/build_catalog.py --write` and review the generated manifest and source directory. Update the relevant browseable Markdown page for changed entries.
+
 Run:
 
 ```bash
 python scripts/check_catalog.py
+python scripts/build_catalog.py
 python scripts/find.py --limit 5 debugging
 node --test web/catalog.test.mjs
 ```

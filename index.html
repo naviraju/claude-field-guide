@@ -14,7 +14,7 @@
     <div class="wrap nav">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
       <nav aria-label="Main navigation">
-        <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/getting-started.md">Getting started</a>
+        <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">How to install</a>
         <a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology</a>
         <a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a>
       </nav>
@@ -25,7 +25,7 @@
       <div>
         <p class="eyebrow"><span class="dot"></span> Open-source discovery catalog</p>
         <h1>Find your next<br>Claude skill.</h1>
-        <p class="intro-copy">Explore reusable instructions, plugins and ecosystem projects. Find a skill for the work you actually need to do, then inspect its upstream source before use.</p>
+        <p class="intro-copy">Search by task, filter by publisher, and save a focused toolkit. Each skill has source links and practical installation guidance. Inspect the original files before using them.</p>
       </div>
       <div class="stat-grid" aria-label="Catalog statistics">
         <div><strong id="skill-count">3,860</strong><span>Skill paths</span></div>
@@ -48,11 +48,13 @@
           <legend id="category-label">Purpose</legend>
           <div id="categories" class="categories"><p>Loading categories…</p></div>
         </fieldset>
+        <fieldset id="publisher-field"><legend>Publisher</legend><select id="publisher" aria-label="Filter by publisher"><option value="">All publishers</option></select></fieldset>
+        <div class="saved-box"><button id="saved-toggle" type="button" aria-pressed="false">☆ My saved items <span id="saved-count">0</span></button><button id="export-saved" type="button" disabled>Export saved list</button><p>Saved on this device only.</p></div>
       </aside>
       <div class="workspace">
         <div class="search-panel">
           <label for="search">Search the catalog</label>
-          <div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try debugging, design, research…" autocomplete="off" spellcheck="false"></div>
+          <div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try debugging, spreadsheets, React…" autocomplete="off" spellcheck="false"></div>
           <div class="controls">
             <label class="checkbox"><input id="reviewed" type="checkbox"> <span id="reviewed-label">Checked headers only</span></label>
             <label class="sort">Sort <select id="sort"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="repo">Repository A–Z</option></select></label>

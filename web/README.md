@@ -1,6 +1,6 @@
 # Interactive explorer
 
-Explore all catalog records in a browser rather than opening large tables one by one.
+[Open the hosted explorer](https://naviraju.github.io/claude-field-guide/) to explore all catalog records in a browser rather than opening large tables one by one.
 
 ## Run locally
 
@@ -22,12 +22,14 @@ The explorer is built with standard HTML, CSS and JavaScript modules. It loads t
 - Turn on the evidence filter to see checked skill headers or repositories with README introductions.
 - Order by relevance, name or source repository. Use pagination for larger results.
 - Choose **Source** to open the upstream source in another tab. Review it before installation.
+- Filter skills by exact upstream publisher and choose **Install guide** for the source folder, destination, and safe-to-generate platform-specific clone and copy examples. Commands do not run automatically.
+- Save skills or repositories using **Save** and view **My saved items**. Export the local list as CSV. Saved items are stored in this browser only; clearing site data removes them.
 - The browser URL reflects the active search and filters, so a search can be shared when serving the same repository.
 
 Evidence labels mean exactly what is described in the [methodology](../METHODOLOGY.md). They do not indicate a security audit or verified compatibility.
 
 ## Maintenance and tests
 
-Run `python scripts/check_catalog.py` and `node --test web/catalog.test.mjs`. The Node tests use the built-in test runner, with no npm installation. If the number of catalog shards changes, update the file list in `app.mjs` and the full-catalog test together. The browser view computes its counts from the data after loading.
+Run `python scripts/check_catalog.py` and `node --test web/catalog.test.mjs`. The Node tests use the built-in test runner, with no npm installation. After editing CSV data, run `python scripts/build_catalog.py --write` to regenerate the manifest and source directory. The explorer reads the shard list from the manifest. The browser view computes its counts from the data after loading.
 
 The static page can also be served by GitHub Pages from the root of the default branch.
