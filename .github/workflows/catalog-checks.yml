@@ -1,0 +1,28 @@
+name: Catalog checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate catalog structure
+        run: python3 scripts/check_catalog.py
+      - name: Check generated catalog views
+        run: python3 scripts/build_catalog.py
+      - name: Test explorer logic
+        run: node --test web/catalog.test.mjs
+      - name: Check explorer syntax
+        run: node --check web/app.mjs
