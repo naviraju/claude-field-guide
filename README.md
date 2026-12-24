@@ -1,8 +1,24 @@
 # Claude Field Guide
 
-A working map of the Claude ecosystem — from the first conversation in Claude to building software with Claude Code, writing reusable skills, and putting agents into real workflows.
+**A practical reference for working with Claude — skills, Claude Code, agents, plugins, MCP and real workflows.**
 
 The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
+
+[Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
+
+## New: interactive skill explorer
+
+Search thousands of skill files and repository leads by keyword, purpose, publisher and evidence level. The explorer runs entirely in your browser, using the catalog CSVs in this repository. No API key, account, telemetry or third-party install is required.
+
+To run it locally, clone the repository and serve the repository root:
+
+```bash
+git clone https://github.com/naviraju/claude-field-guide.git
+cd claude-field-guide
+python -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). See [Explorer guide](web/README.md) for keyboard use, filtering and troubleshooting.
 
 ## Start here
 
@@ -15,12 +31,14 @@ The idea is simple: **find the right tool for the job, understand it, then give 
 | Find repositories, plugin collections, tools and resources | [Collections and ecosystem projects](guides/collections.md) |
 | Learn how to combine skills for real work | [Workflow recipes](guides/workflows.md) |
 | Check an unfamiliar skill before running it | [Review checklist](guides/evaluate-skills.md) |
+| Design a reusable skill for your own workflow | [Build a skill from scratch](guides/build-a-skill.md) |
+| Choose a focused starting toolkit | [Recommended workflow bundles](guides/starter-bundles.md) |
 
 ## What is in the catalog?
 
 The December 2026 research snapshot contains:
 
-- **3,860** distinct upstream skill-file entries, across 20 purpose categories and 34 source repositories.
+- **3,860** distinct upstream skill-file entries, across 21 purpose categories and 34 source repositories.
 - **95** shortlisted skills whose source-file introductions were inspected.
 - **1,625** repository leads, including 1,623 distinct search results and two supplemental leads.
 - **1,034** successfully retrieved README introductions, including a closer pass on 48 repositories. A README introduction is not a complete code audit.
@@ -43,6 +61,16 @@ The [methodology](METHODOLOGY.md) explains the difference between discovery, a c
 
 [See every category →](catalog/README.md)
 
+## Real-world starting bundles
+
+| Start with… | Use it to… |
+|---|---|
+| [The developer's toolkit](guides/starter-bundles.md#software-development) | Diagnose bugs, implement changes, verify tests and review diffs |
+| [The maker's toolkit](guides/starter-bundles.md#design-and-frontend) | Design a web interface, build it and check accessibility |
+| [The researcher’s toolkit](guides/starter-bundles.md#research-and-data) | Organize evidence, review literature and validate data |
+| [The game developer's toolkit](guides/starter-bundles.md#game-development) | Plan a playable feature, handle state, and verify behavior in the engine |
+| [The product toolkit](guides/starter-bundles.md#product-and-marketing) | Clarify a problem, draft a brief and test launch assumptions |
+
 ## Try a small skill you can understand
 
 This repository also contains small [starter skills](examples/README.md) written for this guide. Each one has a narrow job, a repeatable process and clear limits. They are examples to inspect, adapt and test, not production-ready automation.
@@ -59,7 +87,7 @@ python scripts/find.py --repositories --limit 15 automation
 python scripts/check_catalog.py
 ```
 
-The search reads the local CSV files; it does not download anything or run third-party skill code.
+The search reads the local CSV files; it does not download anything or run third-party skill code. For browser-explorer checks, run `node --test web/catalog.test.mjs` with Node.js 20 or later.
 
 ## Official starting points
 

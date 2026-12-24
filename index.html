@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search Claude skills and public ecosystem repositories by purpose, source and evidence level.">
+  <meta name="theme-color" content="#171b18">
+  <title>Claude Field Guide — Skill Explorer</title>
+  <link rel="stylesheet" href="web/styles.css">
+</head>
+<body>
+  <a class="skip" href="#search">Skip to search</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a>
+      <nav aria-label="Main navigation">
+        <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/getting-started.md">Getting started</a>
+        <a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology</a>
+        <a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Open-source discovery catalog</p>
+        <h1>Find your next<br>Claude skill.</h1>
+        <p class="intro-copy">Explore reusable instructions, plugins and ecosystem projects. Find a skill for the work you actually need to do, then inspect its upstream source before use.</p>
+      </div>
+      <div class="stat-grid" aria-label="Catalog statistics">
+        <div><strong id="skill-count">3,860</strong><span>Skill paths</span></div>
+        <div><strong id="repo-count">1,625</strong><span>Repository leads</span></div>
+        <div><strong id="reviewed-count">95</strong><span>Checked skill headers</span></div>
+        <div><strong id="category-count">21</strong><span>Purpose categories</span></div>
+      </div>
+    </section>
+    <section class="explorer" aria-label="Skill explorer">
+      <aside class="sidebar">
+        <div class="side-head"><h2>Explore</h2><button id="clear" type="button">Reset</button></div>
+        <fieldset>
+          <legend>Collection</legend>
+          <div class="mode">
+            <button type="button" id="mode-skills" aria-pressed="true">Skills</button>
+            <button type="button" id="mode-repos" aria-pressed="false">Repositories</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend id="category-label">Purpose</legend>
+          <div id="categories" class="categories"><p>Loading categories…</p></div>
+        </fieldset>
+      </aside>
+      <div class="workspace">
+        <div class="search-panel">
+          <label for="search">Search the catalog</label>
+          <div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Try debugging, design, research…" autocomplete="off" spellcheck="false"></div>
+          <div class="controls">
+            <label class="checkbox"><input id="reviewed" type="checkbox"> <span id="reviewed-label">Checked headers only</span></label>
+            <label class="sort">Sort <select id="sort"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="repo">Repository A–Z</option></select></label>
+          </div>
+        </div>
+        <div class="results-head" role="status" aria-live="polite"><strong id="result-count">Loading catalog…</strong><span id="filter-label"></span></div>
+        <div id="load-error" class="notice" hidden></div>
+        <div id="results" class="results" aria-label="Search results"></div>
+        <nav class="pagination" aria-label="Results pages" id="pagination" hidden>
+          <button type="button" id="previous">← Previous</button><span id="page-info"></span><button type="button" id="next">Next →</button>
+        </nav>
+        <noscript><p class="notice">JavaScript is required for the interactive explorer. <a href="https://github.com/naviraju/claude-field-guide/tree/main/catalog">Open the Markdown and CSV catalog instead.</a></p></noscript>
+      </div>
+    </section>
+    <section class="footnote">
+      <div><h2>Know what the labels mean</h2><p>Checked header means only the beginning of the skill file was inspected. Path found means its location was confirmed. Repository leads may be based on metadata or a README introduction. None are a safety or compatibility guarantee.</p></div>
+      <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/evaluate-skills.md">Review a skill before installing ↗</a>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
+  <script type="module" src="web/app.mjs"></script>
+</body>
+</html>

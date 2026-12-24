@@ -20,8 +20,9 @@ Run:
 ```bash
 python scripts/check_catalog.py
 python scripts/find.py --limit 5 debugging
+node --test web/catalog.test.mjs
 ```
 
-These checks validate local index structure, not the safety of third-party code or live links. For a broken link, describe which link you checked and when. A small, well-explained pull request is easier to review than a bulk dump.
+The Node test runner also checks the explorer's CSV parser, filtering and source links. These checks validate local index structure, not the safety of third-party code or live links. For a broken link, describe which link you checked and when. A small, well-explained pull request is easier to review than a bulk dump.
 
 Conduct: be respectful, keep discussion focused on the source, and report mistakes without attacking maintainers.

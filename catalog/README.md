@@ -2,7 +2,7 @@
 
 This is the broad discovery layer: 3,860 distinct entries found in public source trees. Some are vendor-specific, experimental, duplicated across collections, or intended for other Agent Skills-compatible tools. This catalog is **not** a marketplace, compatibility list, or security endorsement.
 
-If you're starting out, use the [95 reviewed picks](../guides/skill-picks.md) first. For the larger repository search, see [repositories.csv](repositories.csv). Use `python scripts/find.py "keyword"` from the repository root to search the CSV data locally.
+The [interactive explorer](../web/README.md) provides local browser search across these CSV records. If you're starting out, use the [95 reviewed picks](../guides/skill-picks.md) first. For the larger repository search, see [repositories.csv](repositories.csv). Use `python scripts/find.py "keyword"` from the repository root to search the CSV data locally.
 
 | Purpose | Entries | Directory |
 |---|---:|---|
