@@ -1,5 +1,7 @@
 # Claude Field Guide
 
+[![Catalog checks](https://github.com/naviraju/claude-field-guide/actions/workflows/catalog-checks.yml/badge.svg)](https://github.com/naviraju/claude-field-guide/actions/workflows/catalog-checks.yml)
+
 **A practical reference for working with Claude — skills, Claude Code, agents, plugins, MCP and real workflows.**
 
 The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
