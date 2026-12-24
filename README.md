@@ -1,2 +1,76 @@
-# claude-field-guide
-A practical guide to Claude, Claude Code, Agent Skills, MCP, plugins and workflows. Purpose-built skill catalog and a searchable repository discovery index.
+# Claude Field Guide
+
+A working map of the Claude ecosystem — from the first conversation in Claude to building software with Claude Code, writing reusable skills, and putting agents into real workflows.
+
+The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
+
+## Start here
+
+| If you want to… | Read |
+|---|---|
+| Understand Claude, Claude Code, Cowork, the API, MCP and skills | [The Claude ecosystem map](guides/claude-map.md) |
+| Set up Claude Code and add your first skill | [Getting started](guides/getting-started.md) |
+| Find a few useful skills without drowning in choices | [95 shortlisted skills by purpose](guides/skill-picks.md) |
+| Browse thousands of upstream skill files | [Full purpose catalog](catalog/README.md) |
+| Find repositories, plugin collections, tools and resources | [Collections and ecosystem projects](guides/collections.md) |
+| Learn how to combine skills for real work | [Workflow recipes](guides/workflows.md) |
+| Check an unfamiliar skill before running it | [Review checklist](guides/evaluate-skills.md) |
+
+## What is in the catalog?
+
+The December 2026 research snapshot contains:
+
+- **3,860** distinct upstream skill-file entries, across 20 purpose categories and 34 source repositories.
+- **95** shortlisted skills whose source-file introductions were inspected.
+- **1,625** repository leads, including 1,623 distinct search results and two supplemental leads.
+- **1,034** successfully retrieved README introductions, including a closer pass on 48 repositories. A README introduction is not a complete code audit.
+
+The [methodology](METHODOLOGY.md) explains the difference between discovery, a confirmed path and a reviewed header. This is a broad, dated snapshot, not a claim to have indexed every skill on the internet.
+
+## Find skills by what you're doing
+
+| Work | Start with |
+|---|---|
+| Build or fix an app | [Software engineering](catalog/skills/software-engineering.md), [Testing and QA](catalog/skills/testing-and-qa.md) |
+| Design a site | [Design and frontend](catalog/skills/design-and-frontend.md) |
+| Build a mobile app or game | [Mobile development](catalog/skills/mobile-development.md), [Game development](catalog/skills/game-development.md) |
+| Write reports, make slides or work with spreadsheets | [Documents](catalog/skills/documents.md), [Data and analytics](catalog/skills/data-and-analytics.md) |
+| Conduct research | [Research](catalog/skills/research.md), [Learning](catalog/skills/learning.md) |
+| Launch or market a product | [Marketing](catalog/skills/marketing.md), [Planning](catalog/skills/planning.md) |
+| Ship and maintain infrastructure | [DevOps](catalog/skills/devops.md), [Security and privacy](catalog/skills/security-and-privacy.md) |
+| Connect tools and build automations | [MCP and automation](catalog/skills/mcp-and-automation.md), [Skill building](catalog/skills/skill-building.md) |
+| Explore AI and API development | [AI and APIs](catalog/skills/ai-and-apis-01.md) |
+
+[See every category →](catalog/README.md)
+
+## Try a small skill you can understand
+
+This repository also contains small [starter skills](examples/README.md) written for this guide. Each one has a narrow job, a repeatable process and clear limits. They are examples to inspect, adapt and test, not production-ready automation.
+
+## Search locally
+
+Clone the repository, then run the dependency-free Python search from its root:
+
+```bash
+python scripts/find.py debugging
+python scripts/find.py --category "Design and frontend" --limit 15
+python scripts/find.py --repo anthropics/skills --reviewed
+python scripts/find.py --repositories --limit 15 automation
+python scripts/check_catalog.py
+```
+
+The search reads the local CSV files; it does not download anything or run third-party skill code.
+
+## Official starting points
+
+- [Claude](https://claude.ai/) and [Claude's official learning resources](https://claude.com/resources) — chat, learning, and product information.
+- [Claude Code documentation](https://code.claude.com/docs/en/overview) — setup and everyday coding.
+- [Skills documentation](https://code.claude.com/docs/en/skills) and [Agent Skills specification](https://agentskills.io/) — reusable instructions.
+- [Claude API documentation](https://platform.claude.com/docs/en/home) — the developer platform.
+- [Official public skills examples](https://github.com/anthropics/skills) and [official plugin directory](https://github.com/anthropics/claude-plugins-official).
+
+## Contribute
+
+Found a useful skill, a dead link, or a better classification? Please open an issue or pull request. See [CONTRIBUTING.md](CONTRIBUTING.md). A well-explained correction beats a large unverified list.
+
+This is an independent, AI-assisted research and documentation project, not affiliated with Anthropic. Names and links belong to their respective projects. The [MIT license](LICENSE) covers this guide's original material; upstream material remains under its own terms.

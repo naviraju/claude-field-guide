@@ -1,0 +1,96 @@
+# DevOps
+
+[Catalog](../README.md) · [Reviewed shortlist](../../guides/skill-picks.md) · [Methodology](../../METHODOLOGY.md)
+
+88 entries on this page. Categories are inferred from names and collection topics, not a guarantee of suitability. **Header checked** means the beginning of the skill was inspected; **path found** means only its location in the source tree was confirmed. Read the source, license and dependencies before installing anything.
+
+| Skill | Source | Evidence |
+|---|---|---|
+| [academic-pipeline](https://github.com/Imbad0202/academic-research-skills/blob/main/academic-pipeline/SKILL.md) | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | Path found |
+| [aisim-deployment-search](https://github.com/NVIDIA/skills/blob/main/skills/aisim-deployment-search/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [ansible-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/ansible-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [ansible-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/ansible-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [aws-solution-architect](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/aws-solution-architect/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [azure-cloud-architect](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/azure-cloud-architect/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [azure-pipelines-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/azure-pipelines-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [azure-pipelines-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/azure-pipelines-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [bash-script-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/bash-script-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [bash-script-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/bash-script-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [ci-cd-and-automation](https://github.com/addyosmani/agent-skills/blob/main/skills/ci-cd-and-automation/SKILL.md) | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Header checked |
+| [ci-cd-pipeline-builder](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/skills/ci-cd-pipeline-builder/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [cloud-architect](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/cloud-architect/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [cloud-finops](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/skills/cloud-finops/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [cost-aware-llm-pipeline](https://github.com/affaan-m/ECC/blob/main/skills/cost-aware-llm-pipeline/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [deepstream-generate-pipeline](https://github.com/NVIDIA/skills/blob/main/skills/deepstream-generate-pipeline/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [deepstream-profile-pipeline](https://github.com/NVIDIA/skills/blob/main/skills/deepstream-profile-pipeline/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [deploy-to-vercel](https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Header checked |
+| [deployment-patterns](https://github.com/affaan-m/ECC/blob/main/skills/deployment-patterns/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [devops-engineer](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/devops-engineer/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [doca-bare-metal-deployment](https://github.com/NVIDIA/skills/blob/main/skills/doca-bare-metal-deployment/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [doca-bf3-deployment](https://github.com/NVIDIA/skills/blob/main/skills/doca-bf3-deployment/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [doca-bf4-deployment](https://github.com/NVIDIA/skills/blob/main/skills/doca-bf4-deployment/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [doca-container-deployment](https://github.com/NVIDIA/skills/blob/main/skills/doca-container-deployment/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [doca-pipeline-language-developer-tools](https://github.com/NVIDIA/skills/blob/main/skills/doca-pipeline-language-developer-tools/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [docker-development](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/docker-development/skills/docker-development/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [docker-patterns](https://github.com/affaan-m/ECC/blob/main/skills/docker-patterns/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [dockerfile-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/dockerfile-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [dockerfile-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/dockerfile-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Header checked |
+| [dynamo-deploy-recipe](https://github.com/NVIDIA/skills/blob/main/skills/dynamo-deploy-recipe/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [fluentbit-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/fluentbit-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [fluentbit-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/fluentbit-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [foundationpose-pipeline](https://github.com/NVIDIA/skills/blob/main/skills/foundationpose-pipeline/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [gcp-cloud-architect](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/gcp-cloud-architect/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [ginkgo-cloud-lab](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/ginkgo-cloud-lab/SKILL.md) | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | Path found |
+| [github-actions-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/github-actions-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [github-actions-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/github-actions-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Header checked |
+| [gitlab-ci-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/gitlab-ci-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [gitlab-ci-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/gitlab-ci-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [helm-chart-builder](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/helm-chart-builder/skills/helm-chart-builder/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [helm-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/helm-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [helm-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/helm-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [incident-commander](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/incident-commander/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [incident-response](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/incident-response/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [incident-response](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/incident-response/SKILL.md) | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Header checked |
+| [isaac-cable-insertion-policy-deployment](https://github.com/NVIDIA/skills/blob/main/skills/isaac-cable-insertion-policy-deployment/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [isaac-humanoid-cloud-control](https://github.com/NVIDIA/skills/blob/main/skills/isaac-humanoid-cloud-control/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [jenkinsfile-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/jenkinsfile-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [jenkinsfile-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/jenkinsfile-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [jetson-video-pipeline](https://github.com/NVIDIA/skills/blob/main/skills/jetson-video-pipeline/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [k8s-debug](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/k8s-debug/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [k8s-yaml-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/k8s-yaml-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [k8s-yaml-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/k8s-yaml-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [kubernetes-operator](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/skills/kubernetes-operator/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [kubernetes-patterns](https://github.com/affaan-m/ECC/blob/main/skills/kubernetes-patterns/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [kubernetes-specialist](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/kubernetes-specialist/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Header checked |
+| [land-and-deploy](https://github.com/garrytan/gstack/blob/main/land-and-deploy/SKILL.md) | [garrytan/gstack](https://github.com/garrytan/gstack) | Path found |
+| [langsmith](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/main/17-observability/langsmith/SKILL.md) | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | Path found |
+| [logql-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/logql-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [loki-config-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/loki-config-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [makefile-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/makefile-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [makefile-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/makefile-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [ml-pipeline](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/ml-pipeline/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [monitoring-expert](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/monitoring-expert/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [nemo-relay-plugin-observability](https://github.com/NVIDIA/skills/blob/main/skills/nemo-relay-plugin-observability/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [observability-and-instrumentation](https://github.com/addyosmani/agent-skills/blob/main/skills/observability-and-instrumentation/SKILL.md) | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Header checked |
+| [observability-designer](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/skills/observability-designer/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [opensource-pipeline](https://github.com/affaan-m/ECC/blob/main/skills/opensource-pipeline/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [orch-pipeline](https://github.com/affaan-m/ECC/blob/main/skills/orch-pipeline/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [phoenix](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/main/17-observability/phoenix/SKILL.md) | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | Path found |
+| [portfolio-monitoring](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md) | [anthropics/financial-services](https://github.com/anthropics/financial-services) | Path found |
+| [promql-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/promql-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [promql-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/promql-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [ralphinho-rfc-pipeline](https://github.com/affaan-m/ECC/blob/main/skills/ralphinho-rfc-pipeline/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [recsys-pipeline-architect](https://github.com/affaan-m/ECC/blob/main/skills/recsys-pipeline-architect/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [senior-devops](https://github.com/alirezarezvani/claude-skills/blob/main/engineering-team/skills/senior-devops/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [setup-deploy](https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md) | [garrytan/gstack](https://github.com/garrytan/gstack) | Path found |
+| [sre-engineer](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/sre-engineer/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [tao-run-automl-deft-pipeline](https://github.com/NVIDIA/skills/blob/main/skills/tao-run-automl-deft-pipeline/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [tao-run-on-docker](https://github.com/NVIDIA/skills/blob/main/skills/tao-run-on-docker/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [tao-run-on-kubernetes](https://github.com/NVIDIA/skills/blob/main/skills/tao-run-on-kubernetes/SKILL.md) | [NVIDIA/skills](https://github.com/NVIDIA/skills) | Path found |
+| [terraform-engineer](https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/terraform-engineer/SKILL.md) | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Path found |
+| [terraform-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/terraform-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [terraform-patterns](https://github.com/affaan-m/ECC/blob/main/skills/terraform-patterns/SKILL.md) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Path found |
+| [terraform-patterns](https://github.com/alirezarezvani/claude-skills/blob/main/engineering/terraform-patterns/skills/terraform-patterns/SKILL.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Path found |
+| [terraform-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/terraform-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [terragrunt-generator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/terragrunt-generator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
+| [terragrunt-validator](https://github.com/akin-ozer/cc-devops-skills/blob/main/devops-skills-plugin/skills/terragrunt-validator/SKILL.md) | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | Path found |
