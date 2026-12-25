@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b18">
+<meta name="description" content="A practical guide to adding Claude Code skills on Windows, macOS and Linux, using SKILL.md, project and personal folders, source review and a small test.">
+<title>How to Install Claude Code Skills | Claude Field Guide</title>
+<link rel="canonical" href="https://naviraju.github.io/claude-field-guide/install.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Field Guide">
+<meta property="og:title" content="How to Install Claude Code Skills | Claude Field Guide">
+<meta property="og:description" content="A practical guide to adding Claude Code skills on Windows, macOS and Linux, using SKILL.md, project and personal folders, source review and a small test.">
+<meta property="og:url" content="https://naviraju.github.io/claude-field-guide/install.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="web/styles.css?v=20261225-1">
+<link rel="stylesheet" href="web/static-pages.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a><nav aria-label="Main navigation"><a href="./">Skill explorer</a><a href="directory.html">Directory</a><a href="toolkits.html">Toolkits</a><a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a></nav></div></header>
+<main id="main" class="wrap static-page">
+<section class="static-hero"><p class="eyebrow"><span class="dot"></span> Getting started</p><h1>How to install<br>Claude Code skills.</h1><p class="intro-copy">Add one useful skill, inspect how it works, and try it in a disposable project before expanding your toolkit.</p><div class="hero-actions"><a class="toolkit-cta" href="directory.html">Find a skill ↗</a><a class="hero-hint" href="./">Open interactive explorer ↗</a></div></section>
+<div class="learn-layout">
+<article class="learn-content">
+<h2 id="what">What is a Claude Code skill?</h2>
+<p>A skill is a folder of reusable instructions that Claude Code can load for a task. Its entry point is <code>SKILL.md</code>; additional files may include references, templates or scripts. A plugin, MCP server or agent is not necessarily a standalone skill and may have separate setup requirements.</p>
+<p>Use the <a href="https://code.claude.com/docs/en/skills">official Claude Code skills documentation</a> for current behavior and supported features.</p>
+<h2 id="locations">Where do skills go?</h2>
+<table class="learn-table"><thead><tr><th scope="col">Scope</th><th scope="col">Example skill folder</th></tr></thead><tbody><tr><td>Current project</td><td><code>.claude/skills/my-skill/SKILL.md</code></td></tr><tr><td>Personal</td><td><code>~/.claude/skills/my-skill/SKILL.md</code></td></tr></tbody></table>
+<p>Begin with the project folder if the skill is only relevant to that project. Do not assume a repository root or an entire plugin can simply be copied into it.</p>
+<h2 id="steps">Install a third-party skill in five steps</h2>
+<ol class="install-steps">
+<li><strong>Choose the smallest useful skill.</strong> Search by purpose in the <a href="./">explorer</a>, or find a checked-header pick in the <a href="directory.html">directory</a>.</li>
+<li><strong>Open its original source.</strong> Read the full SKILL.md, references, scripts and license. Check the required tools, permissions and relevant upstream version.</li>
+<li><strong>Download a review copy.</strong> For eligible source paths, the explorer generates separate Git clone and project-copy examples for Windows PowerShell or macOS/Linux. Read them before running them.</li>
+<li><strong>Copy only the compatible skill folder.</strong> Preserve necessary support files and avoid overwriting an existing skill. Follow upstream plugin or connector instructions instead where required.</li>
+<li><strong>Test one task.</strong> Open Claude Code in your disposable project and try a small relevant request. Confirm the real skill name from its frontmatter and examine the actual actions and output.</li>
+</ol>
+<h2 id="create">Try a minimal local skill first</h2>
+<p>Create <code>.claude/skills/check-notes/SKILL.md</code> in your own project. This original starter example asks Claude to summarize and check notes; it does not require an installer or external connector.</p>
+<pre>---
+name: check-notes
+description: Review project notes for gaps and next steps.
+---
+
+Read the notes provided by the user.
+Summarize key decisions, identify unclear items,
+and propose three practical next steps.
+Do not invent missing information.</pre>
+<p>In Claude Code, try <code>/check-notes</code> with a small sample of non-sensitive notes. If Claude does not recognize it, check the file location, name and current product documentation.</p>
+<h2 id="troubleshoot">Troubleshooting</h2>
+<dl><dt>Skill does not appear</dt><dd>Check the exact folder structure, frontmatter and filename against the official documentation.</dd><dt>Two skills share a folder name</dt><dd>Compare their upstream sources and choose one compatible version. The <a href="workbench.html">Workbench</a> flags candidate target collisions.</dd><dt>Source asks for extra permissions</dt><dd>Pause. Review what the scripts and tools would access, and grant only the permissions needed for your task.</dd></dl>
+<p>For more detail, see the repository's <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/installation-playbook.md">installation playbook</a> and <a href="https://github.com/naviraju/claude-field-guide/blob/main/guides/evaluate-skills.md">source-review checklist</a>.</p>
+</article>
+<aside class="learn-side"><h2>On this page</h2><a href="#what">What skills are</a><a href="#locations">Skill locations</a><a href="#steps">Installation steps</a><a href="#create">Try a starter skill</a><a href="#troubleshoot">Troubleshooting</a><div class="static-note"><strong>Need a workflow?</strong><p><a href="toolkits.html">Choose a guided toolkit</a> or <a href="workbench.html">create your own stack</a>.</p></div></aside>
+</div>
+</main>
+<footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology ↗</a></footer>
+</body>
+</html>

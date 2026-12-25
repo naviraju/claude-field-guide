@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b18">
+<meta name="description" content="Browse a curated shortlist of Claude skills for software engineering, games, frontend design, research, documentation, data analysis and other purposes.">
+<title>Claude Code Skills by Purpose | Claude Field Guide</title>
+<link rel="canonical" href="https://naviraju.github.io/claude-field-guide/directory.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Field Guide">
+<meta property="og:title" content="Claude Code Skills by Purpose | Claude Field Guide">
+<meta property="og:description" content="Browse a curated shortlist of Claude skills for software engineering, games, frontend design, research, documentation, data analysis and other purposes.">
+<meta property="og:url" content="https://naviraju.github.io/claude-field-guide/directory.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="web/styles.css?v=20261225-1">
+<link rel="stylesheet" href="web/static-pages.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">↗</span> Claude Field Guide</a><nav aria-label="Main navigation"><a href="./">Skill explorer</a><a href="directory.html">Directory</a><a href="toolkits.html">Toolkits</a><a class="repo-link" href="https://github.com/naviraju/claude-field-guide">GitHub ↗</a></nav></div></header>
+<main id="main" class="wrap static-page">
+<section class="static-hero"><p class="eyebrow"><span class="dot"></span> Browse by purpose</p><h1>Claude skills<br>by purpose.</h1><p class="intro-copy">A readable starting point for choosing Claude Code and agent skills. Compare their intended uses, open the original source, and decide what fits your task.</p><div class="hero-actions"><a class="toolkit-cta" href="./">Search the full catalog ↗</a><a class="hero-hint" href="install.html">How to install a skill ↗</a></div></section>
+<section class="static-note"><strong>What is covered?</strong><p>@@SUMMARY@@ This shortlist records checked skill-file introductions, not runtime-tested integrations or security audits.</p><p>Use the full catalog for additional paths, and review each upstream source, license and prerequisites before installing it.</p></section>
+<section aria-labelledby="purpose-heading"><h2 id="purpose-heading">Find skills for your task</h2><div class="purpose-grid">@@PURPOSES@@</div></section>
+<section class="shortlist" aria-label="Checked skill headers">@@SECTIONS@@</section>
+<section class="browse-next" aria-label="Related guides"><a href="toolkits.html"><strong>Build a toolkit</strong><span>Choose practical workflow steps for a particular task.</span></a><a href="workbench.html"><strong>Build a custom skill stack</strong><span>Compare source references and export a setup plan.</span></a></section>
+</main>
+<footer class="wrap footer"><span>Independent, AI-assisted research project. Not affiliated with Anthropic.</span><a href="https://github.com/naviraju/claude-field-guide/blob/main/METHODOLOGY.md">Methodology ↗</a></footer>
+</body>
+</html>

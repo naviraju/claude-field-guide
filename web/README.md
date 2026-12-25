@@ -41,3 +41,7 @@ Evidence labels mean exactly what is described in the [methodology](../METHODOLO
 Run `python scripts/check_catalog.py` and `node --test web/*.test.mjs`. The Node tests use the built-in test runner, with no npm installation. Toolkits are defined in `catalog/toolkits.json` using source repository and file path references. Tests resolve every reference against the canonical CSV and verify that it has the checked-header evidence label. After editing CSV data, run `python scripts/build_catalog.py --write` to regenerate the manifest and source directory. The explorer reads the shard list from the manifest. The browser view computes its counts from the data after loading.
 
 The static page can also be served by GitHub Pages from the root of the default branch.
+
+## Published search pages
+
+The public sitemap is [sitemap.xml](https://naviraju.github.io/claude-field-guide/sitemap.xml). The directory is generated from the curated shortlist and catalog manifest: run `node scripts/build_search_directory.mjs --write` after changing either source, then commit the generated `directory.html`. The SEO tests check sitemap coverage, canonical links, titles, and checked-source counts. Use Google Search Console URL-prefix ownership verification for the project URL and submit the sitemap there. The sitemap is a discovery hint, not proof that search engines have indexed the website.

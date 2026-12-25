@@ -1,5 +1,11 @@
 # Changelog
 
+## Search discoverability update — December 2026
+
+- Added a static, crawlable skill directory organized by purpose and a beginner installation guide.
+- Added unique page titles, descriptions, canonical URLs, social preview metadata, crawlable navigation and an XML sitemap for the public website.
+- Added a reproducible directory generation check and search-page validation tests.
+
 ## Custom skill workbench — December 2026
 
 - Added a searchable cross-publisher stack builder with ordered skill selection, saved-list import, portable JSON manifests and exact share links.

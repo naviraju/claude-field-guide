@@ -6,7 +6,7 @@
 
 The idea is simple: **find the right tool for the job, understand it, then give it only the access it needs.** You do not need a folder full of 500 skills to get useful work done.
 
-[Explore and install skills](https://naviraju.github.io/claude-field-guide/) · [Build a toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html) · [Custom skill workbench](https://naviraju.github.io/claude-field-guide/workbench.html) · [Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
+[Explore and install skills](https://naviraju.github.io/claude-field-guide/) · [Browse skills by purpose](https://naviraju.github.io/claude-field-guide/directory.html) · [How to install Claude Code skills](https://naviraju.github.io/claude-field-guide/install.html) · [Build a toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html) · [Custom skill workbench](https://naviraju.github.io/claude-field-guide/workbench.html) · [Browse the full catalog](catalog/README.md) · [Find a reviewed skill](guides/skill-picks.md) · [Learn Claude Code](guides/getting-started.md) · [Build a skill](guides/build-a-skill.md)
 
 ## Interactive skill explorer and toolkit builder
 
@@ -17,6 +17,8 @@ Search thousands of skill files and repository leads by keyword, purpose, publis
 Not sure which skill to choose? **[Build a toolkit](https://naviraju.github.io/claude-field-guide/toolkits.html)** from 15 practical workflows. Pick the pieces that match your project and export a tailored source-review and installation checklist, along with a reusable task prompt. The selections link to 45 distinct header-checked skill files from the existing shortlist.
 
 Already know the mix you need? Open the **[Skill Workbench](https://naviraju.github.io/claude-field-guide/workbench.html)**, choose up to 12 skills across publishers, import saved skills, rearrange the priority order, spot candidate folder conflicts, and share an exact selection or export a reusable JSON manifest and review-first setup plan. Path-only entries and conflicting targets require manual review instead of generated copy commands. The shared link contains catalog references, not your project notes.
+
+For a simple, no-JavaScript version of the checked-header shortlist, visit the [browsable skill directory](https://naviraju.github.io/claude-field-guide/directory.html). The [installation guide](https://naviraju.github.io/claude-field-guide/install.html) explains project skill folders, review steps, and a minimal starter skill.
 
 The explorer runs entirely in your browser, using the catalog CSVs in this repository. No API key, account, telemetry or third-party install is required.
 
